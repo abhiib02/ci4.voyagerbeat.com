@@ -306,6 +306,7 @@ class Booking extends Model
 
         return $this
             ->where("($departure) = " . $this->db->escape($date), null, false)
+            ->where('customer_access', 0)
             ->findAll();
     }
     //--------------- collection & total person queries -------------------------------//
