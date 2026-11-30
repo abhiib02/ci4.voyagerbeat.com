@@ -52,9 +52,12 @@
                     <td>
                         <?= $booking->adults ?>
                     </td>
-                    <td>
-                        <?php if ($booking->pax_details && $booking->pax_details != "{}"): ?>
+
+                    <?php if ($booking->pax_details && $booking->pax_details != "{}"): ?>
+
+                        <td data-search="<?= esc($booking->pax_details, 'attr') ?>">
                             <button class="btn btn-sm btn-outline-dark" data-booking-id="<?= $booking->ID ?>" data-travelers="<?= esc($booking->pax_details, 'attr') ?>" onclick="showTravelersModel()">Show</button>
+
                             <dialog class="border-1 rounded" id="travelers-dialog-<?= $booking->ID; ?>">
                                 <div class="card">
                                     <div class="card-header d-flex justify-content-between">
@@ -74,11 +77,13 @@
                                     </div>
                                 </div>
                             </dialog>
-                        <?php else: ?>
+                        </td>
+                    <?php else: ?>
+                        <td data-search="">
                             No details available
-                        <?php endif; ?>
+                        </td>
+                    <?php endif; ?>
 
-                    </td>
                     <td>
                         <?php if (auth('Admin')): ?>
                             <input type="number" class="form-control form-control-sm" data-field="amount" data-booking-id="<?= $booking->ID; ?>" value="<?= $booking->amount ?>">
