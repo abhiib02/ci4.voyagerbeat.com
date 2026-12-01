@@ -23,7 +23,7 @@
                 <th>Amount Paid</th>
                 <th>Total Cost</th>
                 <th>Remaining</th>
-                <th>Payment Status</th>
+                <th>Trip Status</th>
                 <th>Note</th>
                 <th>Customer Filled Form</th>
                 <th>Last Updated (UTC)</th>
