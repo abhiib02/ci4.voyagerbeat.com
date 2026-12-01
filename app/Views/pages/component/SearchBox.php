@@ -164,6 +164,8 @@
 
     function generateCommandUsage(command) {
 
+        let hashtags = document.querySelector('#hashtags');
+        hashtags.classList.add('d-none');
         let packagesLists = document.querySelectorAll('#packagesList');
         let packagesListCount = document.querySelector('#packagesListCount');
         let generatedList = '';
