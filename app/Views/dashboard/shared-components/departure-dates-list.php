@@ -34,6 +34,12 @@
 
             <?php if (!empty($Departures)): ?>
                 <?php foreach (($Departures ?? []) as $departure) : ?>
+                    <?php $date = date($departure->created_at);
+                    $day = date('d', strtotime($date));
+                    $month = date('m', strtotime($date));
+                    $year = date('Y', strtotime($date));
+                    $lastday = date('t', strtotime($date));
+                    ?>
                     <tr>
                         <td><?= $departure->date ?></td>
                         <td><?= $departure->package_name ?></td>
@@ -69,10 +75,10 @@
 
                         </td>
                         <?php if (auth('Admin')): ?>
-                            <td><a class="btn btn-sm btn-outline-dark" href="/dashboard/all-bookings?customer_id=<?= $departure->user_id ?>">See Booking</a></td>
+                            <td><a class="btn btn-sm btn-outline-dark" href="/dashboard/all-bookings?start=<?= $year ?>-<?= $month ?>-<?= $day ?>&end=<?= $year ?>-<?= $month ?>-<?= $lastday ?>&customer_id=<?= $departure->user_id ?>">See Booking</a></td>
                         <?php endif; ?>
                         <?php if (auth('Manager')): ?>
-                            <td><a class="btn btn-sm btn-outline-dark" href="/manager-dashboard/booking-list?customer_id=<?= $departure->user_id ?>">See Booking</a></td>
+                            <td><a class="btn btn-sm btn-outline-dark" href="/manager-dashboard/booking-list?start=<?= $year ?>-<?= $month ?>-<?= $day ?>&end=<?= $year ?>-<?= $month ?>-<?= $lastday ?>&customer_id=<?= $departure->user_id ?>">See Booking</a></td>
                         <?php endif; ?>
 
 
