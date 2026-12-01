@@ -18,10 +18,8 @@
                 <!-- <th>Order ID</th> -->
                 <th>Booking Date (UTC) </th>
                 <th>Agent</th>
-                <th>Name</th>
-                <th>Contact</th>
-                <th>Adults</th>
-                <th>Pax Details</th>
+                <th>Name / Contact</th>
+                <th>Pax_Details</th>
                 <th>Amount Paid</th>
                 <th>Total Cost</th>
                 <th>Remaining</th>
@@ -40,23 +38,25 @@
                     <!-- <td><?= substr($booking->order_id, 0, 20) ?></td> -->
                     <td><?= $booking->created_at ?></td>
                     <td><?= (!empty($booking->agent_name)) ? $booking->agent_name : '<b>Online</b>'  ?></td>
-                    <td><?= $booking->name ?></td>
+                    <td>
+                        <p class="m-1"><?= $booking->name ?></p>
 
-                    <td><?php if (auth('Admin', 'Manager')): ?>
+                        <?php if (auth('Admin', 'Manager')): ?>
                             <input type="number" class="form-control form-control-sm" data-field="contact" data-booking-id="<?= $booking->ID; ?>" value="<?= $booking->contact ?>">
                         <?php else: ?>
                             <?= $booking->contact ?>
                         <?php endif; ?>
 
                     </td>
-                    <td>
-                        <?= $booking->adults ?>
-                    </td>
+
+
+
 
                     <?php if ($booking->pax_details && $booking->pax_details != "{}"): ?>
 
                         <td data-search="<?= esc($booking->pax_details, 'attr') ?>">
-                            <button class="btn btn-sm btn-outline-dark" data-booking-id="<?= $booking->ID ?>" data-travelers="<?= esc($booking->pax_details, 'attr') ?>" onclick="showTravelersModel()">Show</button>
+
+                            <button class="btn btn-sm btn-outline-dark" data-booking-id="<?= $booking->ID ?>" data-travelers="<?= esc($booking->pax_details, 'attr') ?>" onclick="showTravelersModel()"><?= $booking->adults ?> Pax</button>
 
                             <dialog class="border-1 rounded" id="travelers-dialog-<?= $booking->ID; ?>">
                                 <div class="card">
