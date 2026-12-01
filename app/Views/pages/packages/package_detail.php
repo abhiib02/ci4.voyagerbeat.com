@@ -287,6 +287,7 @@ $TAGS = explode(',', $package->TAGS);
 
     </div>
 </div>
+<?= view('pages/component/check-prices-popup', ['package' => $package]) ?>
 <script>
     const PackageDates = '<?= $package->DATES ?>';
 </script>
