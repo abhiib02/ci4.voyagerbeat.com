@@ -2,6 +2,8 @@
 
 /**
  * @var string $AllPackagesNameAndID
+ * @var string $navDataInternational
+ * @var string $navDataStates
  */
 ?>
 <!-- Modal -->
@@ -21,6 +23,26 @@
                 </h1>
             </div>
             <div class="modal-body" style="overflow-y: scroll;max-height: 50vh;" data-lenis-prevent>
+                <div class="" id="hashtags">
+                    <div class="d-flex gap-2 mb-2">
+                        <a href="/package/winter-spiti-expedition-" aria-label="winter spiti">
+                            <span class="badge rounded-pill text-bg-light border border-black pt-1">#WinterSpiti</span>
+                        </a>
+                        <a href="/package/kinnaur-valley-expedition" aria-label="Kinnaur">
+                            <span class="badge rounded-pill text-bg-light border border-black pt-1">#kinnuar</span>
+                        </a>
+                        <a href="/package/chitkul-kalpa" aria-label="chitkul kalpa">
+                            <span class="badge rounded-pill text-bg-light border border-black pt-1">#ChitkulKalpa</span>
+                        </a>
+                        <a href="/state/uttarakhand" aria-label="uttarakhand">
+                            <span class="badge rounded-pill text-bg-light border border-black pt-1">#Uttarakhand</span>
+                        </a>
+                        <a href="/state/himachal%20pradesh" aria-label="himachal">
+                            <span class="badge rounded-pill text-bg-light border border-black pt-1">#Himachal</span>
+                        </a>
+                    </div>
+                </div>
+
                 <div id="packagesListCount">Search For Results</div>
                 <div id="packagesList" class="list-group">
                 </div>
@@ -38,6 +60,7 @@
 </div>
 <script>
     const packages = <?= json_encode($AllPackagesNameAndID); ?>;
+
     const packagesTitleandID = packages.map((obj) => {
         return {
             PACKAGE_ID: obj.PACKAGE_ID,
@@ -45,9 +68,39 @@
             SLUG: obj.SLUG.toLowerCase(),
         };
     })
+    const states = <?= json_encode($navDataStates); ?>;
+    const countries = <?= json_encode($navDataInternational); ?>;
 </script>
 <script>
     let searchInputs = document.querySelectorAll('.searchBoxInput');
+
+    function CommandSelector(commandString) {
+        let value = commandString;
+        matchCommand(commandString);
+
+
+    }
+
+    function matchCommand(commandString) {
+        let command = commandString.split("/")[0];
+        switch (command) {
+            case "#s":
+            case "#state":
+
+                generateCommandUsage('state');
+                break;
+            case "#c":
+            case "#country":
+
+                generateCommandUsage('country');
+                break;
+            default:
+                //emptyList();
+                break;
+        }
+    }
+
+
 
     function compareTitle(a, b) {
 
@@ -80,6 +133,8 @@
 
     function emptyList() {
         let packagesLists = document.querySelectorAll('#packagesList');
+        let hashtags = document.querySelector('#hashtags');
+        hashtags.classList.remove('d-none');
         let packagesListCount = document.querySelector('#packagesListCount');
         packagesListCount.innerHTML = '';
         packagesLists.forEach((packagesList) => {
@@ -90,6 +145,8 @@
 
     function generateList(packages) {
 
+        let hashtags = document.querySelector('#hashtags');
+        hashtags.classList.add('d-none');
         let packagesLists = document.querySelectorAll('#packagesList');
         let packagesListCount = document.querySelector('#packagesListCount');
         let generatedList = '';
@@ -105,6 +162,31 @@
 
     }
 
+    function generateCommandUsage(command) {
+
+        let packagesLists = document.querySelectorAll('#packagesList');
+        let packagesListCount = document.querySelector('#packagesListCount');
+        let generatedList = '';
+        packagesListCount.innerHTML = '';
+        packagesListCount.innerHTML = `<p class='list-count'>Using Command: ${command}</p>`;
+        switch (command) {
+            case "state":
+                states.forEach((state) => {
+                    generatedList += `<a href="/state/${state}" class="list-group-item list-group-item-action text-capitalize">${state}</a>`;
+                })
+                break;
+            case "country":
+                countries.forEach((country) => {
+                    generatedList += `<a href="/country/${country}" class="list-group-item list-group-item-action text-capitalize">${country}</a>`;
+                })
+                break;
+        }
+
+        packagesLists.forEach((packagesList) => {
+            packagesList.innerHTML = generatedList;
+        })
+    }
+
 
 
     searchInputs.forEach((searchInput) => {
@@ -113,10 +195,17 @@
                 emptyList();
                 return 0;
             }
-            let queriedPackages = extractData(e.target.value);
-            document.startViewTransition(() => {
-                generateList(queriedPackages);
-            });
+            if (e.target.value.startsWith("#")) {
+                CommandSelector(e.target.value);
+                return 0;
+            } else {
+                let queriedPackages = extractData(e.target.value);
+                document.startViewTransition(() => {
+                    generateList(queriedPackages);
+                });
+            }
+
+
 
         })
     })

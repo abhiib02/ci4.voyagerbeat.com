@@ -62,6 +62,7 @@ abstract class BaseController extends Controller
             'navDataLadakh' => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'leh'),
             'navDataSpiti' => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'spiti'),
             'navDataInternational' => fn() => $this->PackageModel->getAllDistinctCountry(),
+            'navDataStates' => fn() => $this->PackageModel->getAllDistinctStates(),
             'navDataPackageType' => fn() => $this->PackageModel->getAllDistinctType(),
             'navDataHoneymoon' => fn() => $this->PackageModel->getPackagesByTagForNav('honeymoon'),
             'AllPackagesNameAndID' => fn() => $this->PackageModel->getAllPackagesNameAndID(),
