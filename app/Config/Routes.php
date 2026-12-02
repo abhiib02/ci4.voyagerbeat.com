@@ -214,6 +214,11 @@ $routes->group('', ['filter' => 'Role:ADMIN'], static function ($routes) {
     $routes->post('deletePackageProcess', 'PackageController::delete_package_process');
     $routes->get('duplicatePackageProcess/(:num)', 'PackageController::duplicate_package_process/$1');
 
+    // ---- Jobs ----
+    $routes->post('createJobProcess', 'JobController::createJobProcess');
+    $routes->post('updateJobProcess', 'JobController::updateJobProcess');
+    $routes->post('deleteJobProcess', 'JobController::deleteJobProcess');
+
     // ---- Bookings ----
     $routes->get('edit-booking/(:num)', 'BookingController::edit_booking_form/$1');
     $routes->post('editBookingProcess', 'BookingController::update_booking_process');

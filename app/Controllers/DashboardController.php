@@ -10,6 +10,7 @@ use App\Models\Point;
 use App\Models\Option;
 use App\Models\Booking;
 use App\Models\Coupon;
+use App\Models\Job;
 use Config\Services;
 
 class DashboardController extends BaseController
@@ -20,6 +21,7 @@ class DashboardController extends BaseController
     public User $UserModel;
     public Coupon $CouponModel;
     public Point $PointModel;
+    public Job $JobModel;
     public Booking $BookingModel;
     // public Category $CategoryModel;
 
@@ -37,6 +39,7 @@ class DashboardController extends BaseController
         $this->BookingModel = new Booking();
         $this->UserModel = new User();
         $this->CouponModel = new Coupon();
+        $this->JobModel = new Job();
     }
 
     public function AutoDashboardRedirect()
@@ -68,6 +71,7 @@ class DashboardController extends BaseController
             ['link' => 'points-giveaway', 'title' => 'Points Giveaway', 'icon' => 'bx bx-gift', 'mobile-visible' => 0],
             ['link' => 'coupons', 'title' => 'Coupons', 'icon' => 'bx bx-purchase-tag', 'mobile-visible' => 1],
             ['link' => 'option-list', 'title' => 'Options', 'icon' => 'bx  bx-slider-alt', 'mobile-visible' => 0],
+            ['link' => 'jobs-list', 'title' => 'Jobs', 'icon' => 'bx bxs-user-account', 'mobile-visible' => 0],
             ['link' => 'booking-changes-log', 'title' => 'Booking Changes Log', 'icon' => 'bx bx-history', 'mobile-visible' => 1],
             ['link' => 'error-log', 'title' => 'Error Log', 'icon' => 'bx bx-error-circle', 'mobile-visible' => 1],
         ];
@@ -120,6 +124,9 @@ class DashboardController extends BaseController
         switch ($pageName) {
             case 'option-list':
                 $this->data['Options'] = $this->OptionModel->getAllOptions();
+                break;
+            case 'jobs-list':
+                $this->data['Jobs'] = $this->JobModel->getAllJobs();
                 break;
             case 'packages-list':
                 $hiddenPackages = $this->request->getGet('hidden');

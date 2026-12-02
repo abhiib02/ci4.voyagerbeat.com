@@ -64,7 +64,18 @@ class Job extends Model
 
         return $data;
     }
-
+    public function addJob(array $data)
+    {
+        return $this->insert($data);
+    }
+    public function updateJob(int $id, array $data): bool
+    {
+        return $this->update($id, $data);
+    }
+    public function deleteJob(int $id)
+    {
+        return $this->delete($id);
+    }
     // Custom queries
 
     /**
