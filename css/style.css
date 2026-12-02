@@ -262,17 +262,14 @@ body {
 
 .hero-background,
 .custom-background {
-  background-image: var(--bgUrl, url("/assets/hero-images/1.jpg"));
-  background-color: #000000aa;
-  background-blend-mode: overlay;
-  background-size: cover;
-  background-position: center;
-  background-attachment: var(--bg-attachment);
-  border-radius: 8px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  transition:
-    transform 0.3s ease,
-    box-shadow 0.3s ease;
+  background-image: var(--bgUrl), linear-gradient(9deg, black 0%, transparent 45%);
+    background-blend-mode: overlay;
+    background-size: cover;
+    background-position: center;
+    background-attachment: var(--bg-attachment);
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .bg-body-theme{
   background-color: var(--bg-color);
