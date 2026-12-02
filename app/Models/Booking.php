@@ -216,6 +216,14 @@ class Booking extends Model
             ->orderBy('ID', 'DESC')
             ->find();
     }
+    public function getUserBookingsByUserID(int $userID): array
+    {
+        return $this->select('bookings_table.*, users.USER_NAME as agent_name') // Selects agent_name
+            ->join('users', 'users.user_id = bookings_table.agent', 'left') // Adjust table name/fields if different
+            ->where('bookings_table.user_id', $userID)
+            ->orderBy('ID', 'DESC')
+            ->find();
+    }
 
     public function getBookingWherePaxContactExist(string $contact): array
     {

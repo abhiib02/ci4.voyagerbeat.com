@@ -56,7 +56,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                                                 <i class='bx bx-dots-vertical-rounded'></i>
                                             </button>
                                             <ul class="dropdown-menu">
-                                                <li><a type="button" class="dropdown-item" href="/dashboard/all-bookings?customer_id=<?= $customer->user_id ?>">See Bookings</a></li>
+                                                <li><a type="button" class="dropdown-item" href="/dashboard/all-bookings?customer_id=<?= $customer->user_id ?>&all=1">See Bookings</a></li>
                                                 <li><a type="button" class="dropdown-item" onclick="openModel('updatePoints-<?= $customer->user_id ?>')">Update Points</a></li>
 
                                                 <li><a type="button" class="dropdown-item" href="/toggleStatus/<?= $customer->user_id ?>/<?= $customer->status ?>?empList=1">

@@ -145,15 +145,22 @@ class DashboardController extends BaseController
 
                 $employeeID = $this->request->getGet('employee_id');
                 $customer_id = $this->request->getGet('customer_id');
+                $all = $this->request->getGet('all');
 
+                $this->data['pager'] = $this->BookingModel->pager;
+                if ($customer_id !== null && $all !== null) {
+                    $this->data['Bookings'] = $this->BookingModel->getUserBookingsByUserID($customer_id);
+                    break;
+                }
+                if ($customer_id !== null) {
+                    $this->data['Bookings'] = $this->BookingModel->getBookingsByCustomerID($customer_id, $this->data['startdate'], $this->data['enddate']);
+                    break;
+                }
                 if ($employeeID !== null) {
                     $this->data['Bookings'] = $this->BookingModel->getBookingsByEmployeeID($employeeID, $this->data['startdate'], $this->data['enddate']);
-                } else if ($customer_id !== null) {
-                    $this->data['Bookings'] = $this->BookingModel->getBookingsByCustomerID($customer_id, $this->data['startdate'], $this->data['enddate']);
-                } else {
-                    $this->data['Bookings'] = $this->BookingModel->getAllBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
+                    break;
                 }
-                $this->data['pager'] = $this->BookingModel->pager;
+                $this->data['Bookings'] = $this->BookingModel->getAllBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
                 break;
             case 'departures':
                 $this->data['Departures'] = $this->BookingModel->getBookingsByDepartureDates($this->data['todaydate']);
