@@ -134,7 +134,14 @@
 
         <div class="nav flex-column nav-pills col-lg-3 card p-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
             <?php foreach ($jobs as $index => $row): ?>
-                <button class="nav-link <?= ($index == 0) ? 'active' : '' ?>" id="v-pills-<?= $row->JOB_ID ?>" data-bs-toggle="pill" data-bs-target="#v-pills-tab-<?= $row->JOB_ID ?>" type="button" role="tab"><?= $row->JOB_TITLE ?></button>
+                <button class="nav-link <?= ($index == 0) ? 'active' : '' ?> position-relative border mb-1" id="v-pills-<?= $row->JOB_ID ?>" data-bs-toggle="pill" data-bs-target="#v-pills-tab-<?= $row->JOB_ID ?>" type="button" role="tab">
+                    <?= $row->JOB_TITLE ?>
+                    <?php if ($row->OPENING_COUNT > 0): ?>
+                        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-success">
+                            <?= $row->OPENING_COUNT ?>
+                        </span>
+                    <?php endif; ?>
+                </button>
             <?php endforeach; ?>
 
         </div>
