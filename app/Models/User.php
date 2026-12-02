@@ -146,6 +146,10 @@ class User extends Model
             ->first();
     }
 
+    public function getUserColumnByID(array $columns, int $id)
+    {
+        return $this->select($columns)->find($id);
+    }
     public function getUserByID(int $id)
     {
         return $this->find($id);

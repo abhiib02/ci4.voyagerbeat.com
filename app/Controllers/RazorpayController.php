@@ -9,6 +9,7 @@ use App\Controllers\BaseController;
 use Config\Services;
 use App\Models\Package;
 use App\Models\Booking;
+use App\Models\User;
 use App\Models\Coupon;
 use Razorpay\Api\Api;
 use Razorpay\Api\Errors\SignatureVerificationError;
@@ -17,6 +18,7 @@ class RazorpayController extends BaseController
 {
     protected Package $PackageModel;
     protected Booking $BookingModel;
+    protected User $UserModel;
     protected Coupon $CouponModel;
     protected array $BookingData;
     public function __construct()
@@ -24,6 +26,7 @@ class RazorpayController extends BaseController
         $this->PackageModel =  new Package();
         $this->CouponModel =  new Coupon();
         $this->BookingModel =  new Booking();
+        $this->UserModel =  new User();
         $this->session = Services::session();
     }
 
@@ -456,6 +459,7 @@ class RazorpayController extends BaseController
             return $this->Render_Page('static/booking-thanks-unpaid', $this->data);
         }
         $this->data['bookingData'] = $this->BookingModel->getBookingByOrderId($order_ID);
+        $this->data['bookingAgentData'] = $this->UserModel->getUserColumnByID(['user_name', 'user_contact'], $this->data['bookingData']->agent);
         $this->data['couponworth'] = $this->CouponModel->getCouponWorth($this->data['bookingData']->coupon_used);
         return $this->Render_Page('static/booking-thanks', $this->data);
     }

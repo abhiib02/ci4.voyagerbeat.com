@@ -2,11 +2,13 @@
 
 /**
  * @var object $bookingData
+ * @var object $bookingAgentData
  * @var int $couponworth
  * @var string $defaultContact
  * @var string $defaultmails
  */
 ?>
+
 <div style="background: #19C26F;" class="grid-center  full-vh scroll-margin print-container " id="print-content-wrapper">
     <div class="grid-center container ">
         <br>
@@ -227,14 +229,11 @@
 
             </div>
             <small>
-                * This is a system generated Booking Confirmation Receipt.
+                * This is a system generated Booking Confirmation Receipt. <br>
+                For Any queries, please contact Your Booking Agent : <b><?= $bookingAgentData->user_name ?? '' ?></b> | <b><a href="tel:<?= $bookingAgentData->user_contact ?? '' ?>"><?= $bookingAgentData->user_contact ?? '' ?></a></b>
             </small>
             <div class="no-print">
                 <hr>
-                <p class="text-center">
-                    For any queries, please contact us at <a href="tel:<?= $defaultContact ?>"><?= $defaultContact ?></a> or Mail us on <a href="mailto:<?= $defaultmails ?>"><?= $defaultmails ?></a>
-                </p>
-
                 <div class="noPrint">
                     <hr>
                     <small>
@@ -250,7 +249,7 @@
 
         </div>
     </div>
-
+    r
 </div>
 <script src="/js/ezToast.js"></script>
 <script src="/js/qrcode.min.js"></script>
