@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Package;
 use App\Models\Option;
+use App\Models\Job;
 use App\Models\User;
 use Rumenx\Sitemap\Sitemap;
 
@@ -13,6 +14,7 @@ class MainController extends BaseController
     public array $data = [];
     public Package $PackageModel;
     public Option $OptionModel;
+    public Job $JobsModel;
     public User $UserModel;
 
 
@@ -20,6 +22,8 @@ class MainController extends BaseController
     public function __construct()
     {
         $this->PackageModel = new Package();
+        $this->OptionModel = new Option();
+        $this->JobsModel = new Job();
     }
 
     public function index(): string
@@ -57,6 +61,7 @@ class MainController extends BaseController
     }
     public function career(): string
     {
+        $this->data["jobs"] = $this->JobsModel->getAllJobs();
         $this->data["title"] = 'Careers at Voyagers Beat | Travel Jobs & Opportunities';
         $this->data["meta_desc"] = 'Turn your passion for travel into a career. Explore open roles in trip planning, operations & marketing at Voyagers Beat and help craft unforgettable journeys.';
         $this->data["canonical"] = 'career';

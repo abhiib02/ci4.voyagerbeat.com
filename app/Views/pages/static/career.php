@@ -1,3 +1,9 @@
+<?php
+
+/**
+ * @var object $jobs
+ */
+?>
 <div class="bgSecondaryTheme text-white py-4 mb-4">
     <div class="container">
         <h1 class="mb-1">Join Our Team</h1>
@@ -122,6 +128,68 @@
             </div>
         </div>
     </div>
+    <hr>
+    <h3 class="">Current <b class="text-warning">Openings </b></h3>
+    <div class="row">
+
+        <div class="nav flex-column nav-pills col-lg-3 card p-2" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+            <?php foreach ($jobs as $index => $row): ?>
+                <button class="nav-link <?= ($index == 0) ? 'active' : '' ?>" id="v-pills-<?= $row->JOB_ID ?>" data-bs-toggle="pill" data-bs-target="#v-pills-tab-<?= $row->JOB_ID ?>" type="button" role="tab"><?= $row->JOB_TITLE ?></button>
+            <?php endforeach; ?>
+
+        </div>
+        <div class="tab-content card col-lg-9 p-2" id="v-pills-tabContent">
+            <?php foreach ($jobs as $index => $row): ?>
+                <div class="tab-pane fade <?= ($index == 0) ? 'show active' : '' ?>" id="v-pills-tab-<?= $row->JOB_ID ?>" role="tabpanel">
+                    <div>
+                        <div class="row" style="padding:0 0 0 10px;">
+                            <div>
+                                <h5 class="text-warning">Skills Required</h5>
+                                <hr>
+                                <div class="wysiwyg" style="padding:0 10px;">
+                                    <?php echo $row->JOB_SKILL; ?>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-warning">Roles & Responsibilities</h5>
+                                <hr>
+                                <div class="wysiwyg" style="padding:0 10px;">
+                                    <?php echo $row->JOB_ROLES; ?>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-warning">Qualification</h5>
+                                <hr>
+                                <div class="wysiwyg" style="padding:0 10px;">
+                                    <?php echo $row->JOB_QUAL; ?>
+                                </div>
+                            </div>
+                            <div>
+                                <h5 class="text-warning">Salary</h5>
+                                <hr>
+                                <div>
+                                    Based on experience of candidate
+                                    <br><br>
+                                    For query mail at hr@voyagersbeat.com <br> contact us @ 9667100139
+                                    <br><br>
+                                    <b class="maincolor">Location : </b>
+                                    <address>Aggarwal Plaza, 2nd Floor, 210, Netaji Subhash Place, Pitampura, Delhi, 110034</address>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div style="padding:0 0 10px 10px;">
+                            <?php if ('' !== $row->G_FORM_LINK_JOB) { ?><a href="<?php echo $row->G_FORM_LINK_JOB; ?>" class="btn btn-primary">Apply Job For <?= $row->JOB_TITLE; ?></a><?php } ?>
+                            <?php if ('' !== $row->G_FORM_LINK_INT) { ?><a href="<?php echo $row->G_FORM_LINK_INT; ?>" class="btn btn-secondary">Apply Internship For <?= $row->JOB_TITLE; ?></a><?php } ?>
+                        </div>
+
+                    </div>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+
     <div class="text-center">
         <a aria-label="open job form" href="https://forms.office.com/r/FyYzdgXATt">
             <img src="/assets/img/applynow.webp" width="300px" style="mix-blend-mode: darken;" alt="">
