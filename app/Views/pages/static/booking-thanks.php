@@ -249,7 +249,7 @@
 
         </div>
     </div>
-    r
+
 </div>
 <script src="/js/ezToast.js"></script>
 <script src="/js/qrcode.min.js"></script>
