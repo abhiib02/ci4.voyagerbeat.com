@@ -325,7 +325,32 @@
                     <?php endforeach; ?>
                 </div>
             </li>
+            <li class="list-group-item">
+                <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#contact-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
+                    <span class="fs-5">📞 Contacts</span>
+                    <span><i class='bx bxs-chevron-down'></i></span>
+                </button>
+                <div id="contact-nav-mobile" class="accordion-collapse collapse  p-2" data-bs-parent="#listgroupaccordion">
+                    <ul class="list-group">
+                        <a class="list-group-item list-group-item-action" href="tel:+919667711660">
+                            +91-9667711660
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="tel:+919667711662">
+                            +91-9667711662
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="tel:+918448591315">
+                            +91-8448591315
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="tel:+919266352828">
+                            +91-9266352828
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="mailto:info@voyagersbeat.com">
+                            info@voyagersbeat.com
+                        </a>
 
+                    </ul>
+                </div>
+            </li>
             <li class="list-group-item">
                 <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#more-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
                     <span class="fs-5">📱 More</span>
@@ -365,6 +390,7 @@
                     </ul>
                 </div>
             </li>
+
             <li class="list-group-item">
                 <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#Socials-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
                     <span class="fs-5">🔔 Social</span>
