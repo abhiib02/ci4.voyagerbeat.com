@@ -5,8 +5,8 @@ if (! function_exists('seasonNav')) {
     $monthNumber = date("m");
     $monthNavArr = array(
       '01' => '
-      <li class="nav-item" >
-        <a aria-label="open Kedarkantha"  class="nav-link" href="/packages/Kedarkantha">Kedarkantha</a>
+<li class="nav-item">
+        <a aria-label="open Kedarkantha" class="nav-link" href="/packages/kedarkantha">Kedarkantha</a>
       </li>
       <li class="nav-item">
         <a aria-label="open Holi Trips" class="nav-link" href="/tags/holi">Holi Trips</a>
@@ -14,13 +14,16 @@ if (! function_exists('seasonNav')) {
     ',
       '02' => '
       <li class="nav-item">
-        <a aria-label="open Kedarkantha" class="nav-link" href="/packages/Kedarkantha">Kedarkantha</a>
+        <a aria-label="open Kedarkantha" class="nav-link" href="/packages/kedarkantha">Kedarkantha</a>
       </li>
       <li class="nav-item">
         <a aria-label="open Holi Trips" class="nav-link" href="/tags/holi">Holi Trips</a>
       </li>
     ',
       '03' => '
+      <li class="nav-item">
+        <a aria-label="open Kedarkantha" class="nav-link" href="/packages/kedarkantha">Kedarkantha</a>
+      </li>
       <li class="nav-item">
         <a aria-label="open Holi Trips" class="nav-link" href="/tags/holi">Holi Trips</a>
       </li>
@@ -36,16 +39,10 @@ if (! function_exists('seasonNav')) {
       <li class="nav-item">
         <a aria-label="open Xmas & New Year Trips" class="nav-link" href="/type/xmas-new-year">Xmas & New Year</a>
       </li>
-      <li class="nav-item">
-        <a aria-label="open Kedarkantha"  class="nav-link" href="/packages/kedarkantha">Kedarkantha</a>
-      </li>
     ',
       '12' => '
       <li class="nav-item">
         <a aria-label="open Xmas & New Year Trips" class="nav-link" href="/type/xmas-new-year">Xmas & New Year</a>
-      </li>
-      <li class="nav-item">
-        <a aria-label="open Kedarkantha" class="nav-link" href="/packages/kedarkantha">Kedarkantha</a>
       </li>
     '
     );

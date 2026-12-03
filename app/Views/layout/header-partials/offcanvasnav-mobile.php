@@ -213,6 +213,23 @@
                 </div>
             </li>
             <li class="list-group-item">
+                <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#trek-types-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
+                    <span class="fs-5">🚶‍♂️‍➡️ Treks</span>
+                    <span><i class='bx bxs-chevron-down'></i></span>
+                </button>
+                <div id="trek-types-nav-mobile" class="accordion-collapse collapse  p-2" data-bs-parent="#listgroupaccordion">
+                    <a class="list-group-item list-group-item-action" href="/packages/kedarkantha">
+                        Kedarkantha
+                    </a>
+                    <a class="list-group-item list-group-item-action" href="/package/dayara-bugyal-3n">
+                        Dayara Bugyal
+                    </a>
+                    <a class="list-group-item list-group-item-action" href="/type/trek">
+                        See Other Treks
+                    </a>
+                </div>
+            </li>
+            <li class="list-group-item">
                 <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#leh-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
                     <span class="fs-5">🏕 Leh Trips</span>
                     <span><i class='bx bxs-chevron-down'></i></span>
@@ -255,7 +272,7 @@
                     </div>
                 </li>
             <?php endif; ?>
-            <li class="list-group-item">
+            <!-- <li class="list-group-item">
                 <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#trip-types-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
                     <span class="fs-5">📃 Trip Types</span>
                     <span><i class='bx bxs-chevron-down'></i></span>
@@ -266,6 +283,26 @@
                             <?= $item ?>
                         </a>
                     <?php endforeach; ?>
+                </div>
+            </li> -->
+            <li class="list-group-item">
+                <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#Backpacking-types-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
+                    <span class="fs-5">🎒 Backpacking</span>
+                    <span><i class='bx bxs-chevron-down'></i></span>
+                </button>
+                <div id="Backpacking-types-nav-mobile" class="accordion-collapse collapse  p-2" data-bs-parent="#listgroupaccordion">
+                    <a class="list-group-item list-group-item-action" href="/package/chitkul-kalpa">
+                        Chitkul Kalpa
+                    </a>
+                    <a class="list-group-item list-group-item-action" href="/package/kinnaur-valley-expedition">
+                        Kinnaur Valley Expedition
+                    </a>
+                    <a class="list-group-item list-group-item-action" href="/package/manali-jibhi-tirthan-4n">
+                        Manali Jibhi Tirthan
+                    </a>
+                    <a class="list-group-item list-group-item-action" href="/type/backpack">
+                        See Other Backpacking Trips
+                    </a>
                 </div>
             </li>
             <li class="list-group-item">

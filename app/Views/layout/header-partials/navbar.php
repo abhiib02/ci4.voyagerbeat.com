@@ -17,6 +17,9 @@
       </li>
       <?= seasonNav() ?>
       <li class="nav-item dropdown ">
+        <button class="nav-link dropdown-toggle menu-trigger" popovertarget="treks-dropdown">Treks</button>
+      </li>
+      <li class="nav-item dropdown ">
         <button class="nav-link dropdown-toggle menu-trigger" popovertarget="family-trips-dropdown">Family Trips</button>
       </li>
       <li class="nav-item dropdown">
@@ -31,8 +34,11 @@
       <li class="nav-item dropdown">
         <button class="nav-link dropdown-toggle menu-trigger" popovertarget="international-trips-dropdown">International Trips</button>
       </li>
-      <li class="nav-item dropdown">
+      <!-- <li class="nav-item dropdown">
         <button class="nav-link dropdown-toggle menu-trigger" popovertarget="trip-type-dropdown">Trip Type</button>
+      </li> -->
+      <li class="nav-item dropdown">
+        <button class="nav-link dropdown-toggle menu-trigger" popovertarget="backpacking-dropdown">Backpacking Trips</button>
       </li>
       <li class="nav-item dropdown">
         <button class="nav-link dropdown-toggle menu-trigger" popovertarget="honeymoon-dropdown">Honeymoon</button>
@@ -52,6 +58,50 @@
       </li>
     </ul>
 </nav>
+<div id="treks-dropdown" class="mega-panel" popover>
+  <div class="menu-panel p-3">
+    <div class="row g-3">
+      <div class="col-6">
+        <a href="/packages/kedarkantha" class="icon-menu" aria-label="Kedarkantha Snow Trek, Himachal Pradesh">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">Kedarkantha</p>
+            <sub>Snow Trek, Himachal Pradesh</sub>
+          </div>
+        </a>
+        <a href="/package/dayara-bugyal-3n" class="icon-menu" aria-label="Dayara Bugyal is a breathtaking trek">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">Dayara Bugyal</p>
+            <sub>magnificent views of Himalayan peaks</sub>
+          </div>
+        </a>
+        <a href="/type/trek" class="icon-menu" aria-label="Char Dham Yatra, Pilgrimage circuit, Himalayas">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">See Other Treks</p>
+            <sub>Treks with Breathtaking Views</sub>
+          </div>
+        </a>
+
+
+      </div>
+      <div class="col-6">
+        <div class="h-100">
+          <a href="/type/trek" class="hover-panel  text-decoration-none  grid-center" aria-label="Family Trips" style="--hover-panel-bg:url('<?= gdriveImage('https://drive.google.com/file/d/1qeQhLGfmXib2DhzgBk8f_GzNWeK-Azas/view?usp=drive_link', 512) ?>')">
+            Treks
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div id="family-trips-dropdown" class="mega-panel" popover>
   <div class="menu-panel p-3">
     <div class="row g-3">
@@ -344,6 +394,60 @@
         <?php endforeach; ?>
       </div>
 
+    </div>
+  </div>
+</div>
+<div id="backpacking-dropdown" class="mega-panel" popover>
+  <div class="menu-panel p-3">
+    <div class="row g-3">
+      <div class="col-6">
+        <a href="/package/chitkul-kalpa" class="icon-menu" aria-label="Chitkul, Kalpa, Sangla &amp; Kinnaur">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">Chitkul Kalpa</p>
+            <sub>scenic landscapes, serene villages, and Himalayan charm</sub>
+          </div>
+        </a>
+        <a href="/package/kinnaur-valley-expedition" class="icon-menu" aria-label="Kinnaur Valley Expedition, scenic landscapes, pristine air, and peaceful atmosphere">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">Kinnaur Valley Expedition</p>
+            <sub>scenic landscapes, pristine air, and peaceful atmosphere,</sub>
+          </div>
+        </a>
+        <a href="/package/manali-jibhi-tirthan-4n" class="icon-menu" aria-label="Manali Jibhi Tirthan, beautiful scenery, adventure activities &amp; lot more.">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">Manali Jibhi Tirthan</p>
+            <sub>beautiful scenery, adventure activities & lot more.</sub>
+          </div>
+        </a>
+        <a href="/type/backpack" class="icon-menu" aria-label="Ooty, Hill station, toy train, gardens">
+          <div class="icon">
+            <i class='bx bx-map-pin'></i>
+          </div>
+          <div>
+            <p class="">See Other Backpacking Trips</p>
+            <sub>Pack your bags and explore!</sub>
+          </div>
+        </a>
+
+
+
+      </div>
+      <div class="col-6">
+        <div class="h-100">
+          <a href="/type/backpack" class="hover-panel  text-decoration-none  grid-center" aria-label="Backpacking Trips" style="--hover-panel-bg:url('<?= gdriveImage('https://drive.google.com/file/d/1-lnJzK0rMoUVjnVJ4EW10dNTkmNFCcCA/view?usp=drive_link', 512) ?>')">
+            Backpacking Trips
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </div>
