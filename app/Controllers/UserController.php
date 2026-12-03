@@ -35,7 +35,28 @@ class UserController extends BaseController
         return redirect()->to('/login');
     }
 
+    public function profile()
+    {
+        $this->data['noindex'] = 1;
+        $this->data['user'] = $this->UserModel->getUserById(session()->get('id'));
+        return $this->Render_page('profile', $this->data);
+    }
+    public function profileProcess()
+    {
+        $rules = [
+            'user_name' => 'required',
+            'user_email' => 'required|valid_email',
+        ];
+        if (!$this->validate($rules)) {
+            return $this->RedirectWithtoast('Invalid Data', 'danger', '/profile');
+        }
+        $user_id = (int) session()->get('id');
+        $data['user_name'] = $this->request->getPost('user_name');
+        $data['user_email'] = $this->request->getPost('user_email');
 
+        $this->UserModel->updateUserProfile($user_id, $data);
+        return $this->RedirectWithtoast('Profile Updated', 'info', '/profile');
+    }
     public function RoleChangerProcess()
     {
         $rules = [

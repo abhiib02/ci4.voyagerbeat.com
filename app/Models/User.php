@@ -51,6 +51,10 @@ class User extends Model
         return $this->insert($data);
     }
 
+    public function updateUserProfile(int $user_id, array $data): bool
+    {
+        return (bool) $this->builder()->where(["user_id" => $user_id])->set($data)->update();
+    }
     public function getAllUsers(): array
     {
         return $this->findAll();

@@ -134,6 +134,8 @@ $routes->get('max-amount', 'RazorpayController::MaximumAmount');
 // Any logged-in role -> redirects to the right dashboard
 $routes->group('', ['filter' => 'Role:ADMIN,EMPLOYEE,MANAGER,USER'], static function ($routes) {
     $routes->get('userdashboard', 'DashboardController::AutoDashboardRedirect');
+    $routes->get('profile', 'UserController::profile');
+    $routes->post('profileProcess', 'UserController::profileProcess');
 });
 
 // Customer

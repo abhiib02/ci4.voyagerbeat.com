@@ -53,6 +53,7 @@
             <li>
                 <hr class="dropdown-divider">
             </li>
+            <li><a aria-label="Profile" class="dropdown-item" href="/profile">Profile</a></li>
             <li><a aria-label="Logout" class="dropdown-item text-bg-danger" href="/logout">Sign out</a></li>
         </ul>
     </div>
