@@ -9,7 +9,7 @@
 <script src="/js/dialogScript.js" defer></script>
 <!-- Swiper JS -->
 <script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" defer></script>
-<script src="/js/swiperInit.js" defer></script>
+<script src="/js/swiperInit.js"></script>
 
 <script src="/js/pageProgress.js" defer></script>
 
