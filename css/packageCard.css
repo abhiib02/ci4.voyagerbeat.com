@@ -10,7 +10,7 @@
   margin: 40px auto;
   background: var(--packageCardBG);
   outline: var(--outline) solid 1px;
-  transition: 0.3s;
+  transition: all .3s cubic-bezier(.86,.2,.03,.97);
   border-radius: 10px;
   box-shadow: 0px 2px 2px #00000033;
   & a {
@@ -44,9 +44,10 @@
       color: var(--inverttextcolor);
       width: 40px;
       height: 20px;
-      margin: 0px 5px;
-      border-radius: 10px;
-      font-size: 0.9em;
+      margin: 0px 0px 0px 5px;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: 600;
     }
   }
   & .detail {
@@ -80,11 +81,10 @@
   & .btn {
     display: grid;
     place-items: center;
-    border-radius: 40px;
-    width: 40px;
-    height: 40px;
-    background: rgb(255, 255, 255);
-    box-shadow: rgb(85, 85, 85) 0px 0px 5px;
+    border-radius: 5px;
+    width: 32px;
+    height: 32px;
+    background: var(--maincolor);
     position: absolute;
     padding: 0px;
     color: rgb(0, 0, 0);
@@ -108,10 +108,12 @@
     top: 10px;
     left: 3%;
   }
-  & .dates_btn {
-    top: 10px;
+  & .cta_btn {
+    transition: all .3s cubic-bezier(.86,.2,.03,.97);
+    bottom: 10px;
     right: 10px;
     z-index: 3;
+    transform-origin: bottom right;
   }
   & .export_btn {
     top: 10px;
@@ -121,13 +123,14 @@
   & .like {
     display: grid;
     place-items: center;
-    bottom: 3%;
-    right: 10px;
+    bottom: 32%;
+    right: 5px;
+    height: 20px;
     font-size: 1rem;
     position: absolute;
-    border-radius: 50px;
+    border-radius: 6px;
     color: rgb(0, 0, 0);
-    box-shadow: rgba(0, 0, 0, 0.333) 0px 0px 5px;
+    box-shadow: rgba(0, 0, 0, 0.333) 0px 0px 0px;
   }
 
   & .dates {
@@ -181,15 +184,25 @@
     pointer-events: none;
   }
   & .travel-card-bottom-bar{
+    transition: all .3s cubic-bezier(.86,.2,.03,.97);
         position: relative;
     width: 100%;
     background: var(--maincolor);
-    height: 33px;
+    height: 32px;
     align-content: end;
     padding: 0px 10px;
     border-radius: 0px 0px 10px 10px;
     z-index: -1;
     font-weight: 600;
+    translate: 0% -100%;
+  }
+  &:hover{
+    & .travel-card-bottom-bar{
+      translate: 0% 0%;
+    }
+    & .cta_btn {
+    scale: 1.5;
+  }
   }
 }
 
@@ -214,6 +227,9 @@
 @media (width <= 480px){
   .travel_card_new{
     max-width: 100%;
+    & .travel-card-bottom-bar{
+      translate: 0% 0%;
+    }
   }
 }
 /*

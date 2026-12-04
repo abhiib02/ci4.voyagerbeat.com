@@ -7,7 +7,7 @@
 <?php helper('custom'); ?>
 <div class="travel_card_new" data-filter="<?= strtolower($package->PACKAGE_TYPE); ?>|<?= strtolower($package->TAGS); ?>|<?= strtolower($package->LOCATION); ?>|<?= strtolower($package->STATE); ?>|<?= strtolower($package->WEEKEND); ?>|<?= ($package->UPCOMING) ? "upcoming" : "" ?>" title="<?= $package->PACKAGE_ID; ?>">
     <section class="travelCard-image">
-        <a disabledtarget="__blank" class="" href="/package/<?php echo $package->SLUG; ?>" aria-label="<?= strtoupper($package->PACKAGE_NAME); ?>">
+        <a disabledtarget="__blank" class="" href="/package/<?= $package->SLUG; ?>" aria-label="<?= strtoupper($package->PACKAGE_NAME); ?>">
             <img
                 src="<?= gdriveImage($package->PACKAGE_IMAGE, 400) ?>"
                 title="<?= strtoupper($package->PACKAGE_NAME); ?>"
@@ -38,40 +38,40 @@
                 <?php endforeach; ?>
             <?php endif; ?>
         </ul>
-        <?php if (auth('Admin', 'Employee', 'Manager')): ?>
-            <ul class="months" style="justify-content:flex-end;">
-                <li class="mon-pill text-bg-dark fw-bold"><?= $package->PACKAGE_ID ?></li>
-            </ul>
-        <?php endif; ?>
+
     </section>
     <section class="detail">
         <div>
-            <div class="title "><a disabledtarget="__blank" href="/package/<?= $package->SLUG; ?>"><?= strtoupper($package->PACKAGE_NAME); ?></a></div>
-            <div class="desc"><a disabledtarget="__blank" href="/package/<?= $package->SLUG; ?>">
+            <div class="title ">
+                <div><?= strtoupper($package->PACKAGE_NAME); ?></div>
+            </div>
+            <div class="desc">
+                <div>
                     <div class="loc-dur">
                         <span style="white-space: nowrap;text-overflow: ellipsis;overflow: clip;display: inline-block;max-width: 90px;"><?= $package->LOCATION ?></span>
                         <span>•</span>
                         <span><?= convertDuration($package->PACKAGE_DAYS) ?></span>
                     </div>
-                </a></div>
+                </div>
+            </div>
         </div>
         <div class="desc">
             <div class="price">
-                <a disabledtarget="__blank" href="/package/<?= $package->SLUG; ?>">
+                <div>
                     <?php if ($package->REQUEST_PRICE) : ?>
                         Price on Request
                     <?php else: ?>
                         <del class="text-secondary">₹<?= $package->S_PRICE_1; ?></del> <b>₹<?= $package->PRICE_1; ?> / Adult</b>
                     <?php endif; ?>
 
-                </a>
+                </div>
             </div>
         </div>
         <?php if ($package->BADGE): ?>
             <div class="badge"><?= $package->BADGE ?></div>
         <?php endif; ?>
 
-        <!-- <div class="btn dates_btn"><i class="bx bx-calendar"></i></div> -->
+        <a href="/package/<?= $package->SLUG; ?>" class="btn cta_btn" aria-label="<?= strtoupper($package->PACKAGE_NAME); ?>"><i class='bx bx-right-arrow-alt'></i></a>
 
         <?php if ($package->FAVORITE_COUNT == 0): ?>
             <div class="chip-btn like"
@@ -95,24 +95,7 @@
             </div>
         <?php endif; ?>
 
-        <!--<div class="dates">
-            <ul style="display: grid;place-items: center;">
 
-                <?php
-                if (count($All_Dates) > 0) {
-                    for ($i = 0; $i < (count($All_Dates)); $i++) {
-                        if ($i < 10) {
-                ?>
-                            <li class="chip bg-main"><?= $All_Dates[$i]; ?></li>
-                    <?php }
-                    }
-                } else { ?>
-                    <li class="chip bg-main"><?= $package->DATES; ?></li>
-                <?php } ?>
-
-            </ul>
-
-        </div>-->
     </section>
     <?php
     $price = (int)$package->PRICE_1;
