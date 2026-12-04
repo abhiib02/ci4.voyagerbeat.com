@@ -33,7 +33,7 @@
   }
 }
 .like_animation {
-  animation-duration: 450ms;
+  animation-duration: 1s;
   animation-name: like-button-animation-shadow;
   animation-timing-function: ease-in-out;
 }
