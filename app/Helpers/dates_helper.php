@@ -56,3 +56,17 @@ if (! function_exists('extract_both_months')) {
         return $newString;
     }
 }
+if (! function_exists('extract_start_month')) {
+    function extract_start_month(string $string)
+    {
+        $month[0] = substr($string, 3, 2);
+        $month[1] = substr($string, 16, 2);
+
+        $strarr = explode("/", $string);
+        $strarr[1] = get_Month_Full((int)$month[0]);
+        $strarr[3] = get_Month((int)$month[1]);
+        //$newString = implode("/", $strarr);
+
+        return $strarr[1];
+    }
+}

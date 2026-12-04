@@ -166,6 +166,7 @@
                                 <?php
                                 $Dates = explode(",", $PackageData->DATES);
                                 $today = new DateTime('today');
+                                $tempPrevMonthHolder = 0;
                                 ?>
 
                                 <select id="date" name="date" class="form-select" required>
@@ -188,7 +189,15 @@
                                             continue;
                                         }
                                         ?>
+                                        <!-- Month Seperation logic in select options -->
+                                        <?php if ($tempPrevMonthHolder != extract_start_month($cleandate)) : ?>
+                                            <?php $tempPrevMonthHolder = extract_start_month($cleandate); ?>
+                                            <option value="" disabled><?= extract_start_month($cleandate); ?></option>
+                                        <?php endif; ?>
+                                        <!-- Month Seperation logic in select options -->
+
                                         <option value="<?= $Dates[$i]; ?>"><?= extract_both_months($cleandate); ?> <?= ($surcharge) ? ' |  Surcharge ₹' . $surcharge : ''; ?></option>
+
                                     <?php endfor; ?>
                                 </select>
                                 <label for="Batch Dates">Batch Dates</label>
