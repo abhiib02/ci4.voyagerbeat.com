@@ -68,3 +68,12 @@ var swiper = new Swiper('.home-slider2', {
             dynamicBullets: true,
         },
     });
+    var swiper = new Swiper('.package_images_desktop', {
+        autoplay:true,
+        loop:true,
+        effect: 'fade',
+        pagination: {
+            el: '.swiper-pagination',
+            dynamicBullets: true,
+        },
+    });

@@ -1,38 +1,35 @@
-.images-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr 1fr 1fr;
-  gap: 5px;
-  grid-auto-flow: row;
-  grid-template-areas:
-    "image-2 image-1 image-1 image-1 image-1"
-    "image-3 image-1 image-1 image-1 image-1"
-    "image-4 image-1 image-1 image-1 image-1"
-    "image-5 image-1 image-1 image-1 image-1";
-}
+.package_images_desktop>.swiper-wrapper>.swiper-slide>img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        aspect-ratio: 21/9;
+        object-fit: cover;
+    }
+
+    .swiper-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        align-items: end;
+        background: linear-gradient(9deg, black 0%, transparent 45%);
+        /* optional dark scrim */
+        color: #fff;
+        pointer-events: none;
+        /* lets drags/swipes pass through to Swiper */
+    }
+
+    .overlay-cta {
+        pointer-events: auto;
+        /* keeps buttons/links clickable */
+    }
+
 
 .rounded {
   border-radius: 5px;
   overflow: clip;
-}
-.image-1 {
-  grid-area: image-1;
-}
-
-.image-2 {
-  grid-area: image-2;
-}
-
-.image-3 {
-  grid-area: image-3;
-}
-
-.image-4 {
-  grid-area: image-4;
-}
-
-.image-5 {
-  grid-area: image-5;
 }
 
 .package-grid-container {

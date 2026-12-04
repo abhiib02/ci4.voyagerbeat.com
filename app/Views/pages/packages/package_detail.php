@@ -28,31 +28,54 @@ $TAGS = explode(',', $package->TAGS);
 </div>
 
 <div class="">
-    <section class="package-hero custom-background" style="--bgUrl:url('<?= gdriveImage($package->PACKAGE_IMAGE, 1920) ?>')">
-        <div class="container text-white">
-            <div class="row vh-80">
-                <div class="col-lg-12 align-content-end">
-                    <div class=" pb-5">
-                        <div class="d-flex justify-content-between">
-                            <h1><?= $package->PACKAGE_NAME ?></h1>
-                        </div>
-                        <hr>
-                        <p><?= $package->META_DESC ?></p>
-                        <div class="my-2">
-                            <a href="/type/<?= urlencode($package->PACKAGE_TYPE) ?>"><span class=" badge rounded-pill text-bg-light"><?= $package->PACKAGE_TYPE ?></span></a>
-                            <a href="/badge/<?= urlencode($package->BADGE) ?>" class="text-decoration-none"><span class="badge rounded-pill text-bg-warning"><?= $package->BADGE ?></span></a>
-                            <?php foreach ($TAGS as $tag): ?>
-                                <?php if (!empty($tag)): ?>
-                                    <a href="/tag/<?= $tag ?>" class="text-decoration-none"><span class="badge rounded-pill">#<?= $tag ?></span></a>
-                                <?php endif; ?>
-                            <?php endforeach; ?>
-                        </div>
+    <section class="">
 
+        <!-- Swiper -->
+        <div class="swiper package_images_desktop">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <img src="<?= gdriveImage($package->PACKAGE_IMAGE, 1920) ?>" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="<?= gdriveImage($package->IMAGE_1, 1920) ?>" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="<?= gdriveImage($package->IMAGE_2, 1920) ?>" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="<?= gdriveImage($package->IMAGE_3, 1920) ?>" />
+                </div>
+                <div class="swiper-slide">
+                    <img src="<?= gdriveImage($package->IMAGE_4, 1920) ?>" />
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-overlay">
+                <div class="container">
+                    <div class="col-lg-12 align-content-end">
+                        <div class=" pb-5">
+                            <div class="d-flex justify-content-between">
+                                <h1><?= $package->PACKAGE_NAME ?></h1>
+                            </div>
+                            <hr>
+                            <p><?= $package->META_DESC ?></p>
+                            <div class="my-2">
+                                <a href="/type/<?= urlencode($package->PACKAGE_TYPE) ?>"><span class=" badge rounded-pill text-bg-light"><?= $package->PACKAGE_TYPE ?></span></a>
+                                <a href="/badge/<?= urlencode($package->BADGE) ?>" class="text-decoration-none"><span class="badge rounded-pill text-bg-warning"><?= $package->BADGE ?></span></a>
+                                <?php foreach ($TAGS as $tag): ?>
+                                    <?php if (!empty($tag)): ?>
+                                        <a href="/tag/<?= $tag ?>" class="text-decoration-none"><span class="badge rounded-pill">#<?= $tag ?></span></a>
+                                    <?php endif; ?>
+                                <?php endforeach; ?>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+
     <div class="container">
         <div class="package-grid-container mt-2">
             <div class="sidebar">
