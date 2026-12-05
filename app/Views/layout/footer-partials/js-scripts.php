@@ -8,7 +8,7 @@
 <script src="/js/downloadPDF.js?v=<?= $cssversion ?>" defer></script>
 <script src="/js/dialogScript.js?v=<?= $cssversion ?>" defer></script>
 <!-- Swiper JS -->
-<script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js" defer></script>
+<script src="https://unpkg.com/swiper@14.0.1/swiper-bundle.min.js"></script>
 <script src="/js/swiperInit.js?v=<?= $cssversion ?>"></script>
 
 <script src="/js/pageProgress.js?v=<?= $cssversion ?>" defer></script>
