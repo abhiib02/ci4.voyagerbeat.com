@@ -484,6 +484,9 @@ $isthour = $dt->format('G');
         </div>
     </div>
 </section>
+<section id="recentblogs">
+    <?= view('pages/component/recentBlogs') ?>
+</section>
 <section id="why-us" class="pt-5">
     <div class="container pt-5">
         <div class="text-center">
