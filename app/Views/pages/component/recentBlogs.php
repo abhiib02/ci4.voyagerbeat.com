@@ -16,6 +16,10 @@
                 left: 5%;
                 translate: -0% 0%;"></p>
         <p class="post-excerpt" style="display: none;"></p>
+
+        <div class="position-absolute" style="top: 5%;left: 5%;">
+            <span class="badge rounded-pill text-bg-warning  fs-6">Blog</span>
+        </div>
     </a>
 </template>
 
