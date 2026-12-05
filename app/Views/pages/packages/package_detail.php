@@ -3,9 +3,12 @@
 /**
  * @var object $package
  * @var array $similarPackages
+ * @var string $cssversion
  */
 ?>
-<link rel="stylesheet" href="/css/package-detail.css">
+
+<?php $cssversion = $cssversion ?? date('his'); ?>
+<link rel="stylesheet" href="/css/package-detail.css?v=<?= $cssversion ?>">
 <?php
 // Data Formatting
 $TAGS = explode(',', $package->TAGS);
@@ -314,9 +317,9 @@ $TAGS = explode(',', $package->TAGS);
 <script>
     const PackageDates = '<?= $package->DATES ?>';
 </script>
-<script src="/js/package-dates.js"></script>
-<script src="/js/similar-package.js"></script>
+<script src="/js/package-dates.js?v=<?= $cssversion ?>"></script>
+<script src="/js/similar-package.js?v=<?= $cssversion ?>"></script>
 <script>
     var PACKAGE_ID = <?= $package->PACKAGE_ID ?>;
 </script>
-<script src="/js/incVisitCount.js"></script>
+<script src="/js/incVisitCount.js?v=<?= $cssversion ?>"></script>

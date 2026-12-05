@@ -5,11 +5,12 @@
  * @var string $ValidCoupons
  * @var int $UsablePoints
  * @var int $defaultContact
+ * @var string $cssversion
  */
 ?>
 <!-- Vue 3 -->
 <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-<link rel="stylesheet" href="/css/coupon.css">
+<link rel="stylesheet" href="/css/coupon.css?v=<?= $cssversion ?>">
 <style>
     #details-right {
         position: sticky;

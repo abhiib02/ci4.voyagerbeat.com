@@ -71,4 +71,4 @@
         <?php endif; ?>
     </div>
 </section>
-<script src="/js/month-filter.js"></script>
+<script src="/js/month-filter.js?v=<?= $cssversion ?>"></script>

@@ -197,4 +197,4 @@
     }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/tinymce.min.js" referrerpolicy="no-referrer"></script>
-<script src="/js/tinymce_init_script.js"></script>
+<script src="/js/tinymce_init_script.js?v=<?= $cssversion ?>"></script>

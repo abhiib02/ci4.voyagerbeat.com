@@ -1046,14 +1046,14 @@
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tinymce/5.10.2/tinymce.min.js" referrerpolicy="no-referrer"></script>
-<script src="/js/tinymce_init_script.js"></script>
-<script src="/js/date_input_script.js"></script>
-<script src="/js/slug_script.js"></script>
+<script src="/js/tinymce_init_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/date_input_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/slug_script.js?v=<?= $cssversion ?>"></script>
 <script for="selling_price_script">
     var BOOKING_AMOUNT = <?= BOOKING_AMOUNT ?>;
 </script>
-<script id="selling_price_script" src="/js/selling_price_script.js"></script>
-<script src="/js/faq_script.js"></script>
-<script src="/js/json_util_script.js"></script>
-<script src="/js/itinerary_script.js"></script>
-<script src="/js/tags_badges_script.js"></script>
+<script id="selling_price_script" src="/js/selling_price_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/faq_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/json_util_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/itinerary_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/tags_badges_script.js?v=<?= $cssversion ?>"></script>

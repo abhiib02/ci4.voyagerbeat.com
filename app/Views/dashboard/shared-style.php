@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/css/pagination.css">
+<link rel="stylesheet" href="/css/pagination.css?v=<?= $cssversion ?>">
 <style>
     dialog {
         position: fixed;

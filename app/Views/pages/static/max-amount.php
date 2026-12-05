@@ -13,7 +13,7 @@
     </div>
 
 </div>
-<script src="/js/ezToast.js"></script>
+<script src="/js/ezToast.js?v=<?= $cssversion ?>"></script>
 
 <?php if (isset($_SESSION['FlashMessage'])) : ?>
     <script>

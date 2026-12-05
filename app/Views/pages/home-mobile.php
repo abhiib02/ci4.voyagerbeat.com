@@ -121,4 +121,4 @@
         <?= $pager->links() ?>
     </div>
 <?php endif; ?>
-<script src="/js/TripTypepackageFilter.js"></script>
+<script src="/js/TripTypepackageFilter.js?v=<?= $cssversion ?>"></script>

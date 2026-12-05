@@ -250,8 +250,8 @@
         </div>
     </div>
 </div>
-<script src="/js/ezToast.js"></script>
-<script src="/js/qrcode.min.js"></script>
+<script src="/js/ezToast.js?v=<?= $cssversion ?>"></script>
+<script src="/js/qrcode.min.js?v=<?= $cssversion ?>"></script>
 <script>
     var qrcode = new QRCode("qrcode", {
         text: "<?= env('app.baseURL'); ?>thanks?order_id=<?= $bookingData->order_id ?>",

@@ -52,5 +52,3 @@
 
     </form>
 </div>
-
-<!-- <script src="/js/querySavetoGoogleSheet.js"></script> -->

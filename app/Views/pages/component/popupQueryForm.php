@@ -108,7 +108,7 @@
         </div>
     </div>
 </dialog>
-<script src="/js/dialogScript.js"></script>
+<script src="/js/dialogScript.js?v=<?= $cssversion ?>"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
 
@@ -126,4 +126,4 @@
     });
 </script>
 
-<script src="/js/querySavetoGoogleSheet.js"></script>
+<script src="/js/querySavetoGoogleSheet.js?v=<?= $cssversion ?>"></script>

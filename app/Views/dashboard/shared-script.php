@@ -4,9 +4,9 @@
     const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]');
     const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl));
 </script>
-<script src="/js/dialogScript.js"></script>
-<script src="/js/eztoast.js"></script>
-<script src="/js/formSubmittingLoader.js"></script>
+<script src="/js/dialogScript.js?v=<?= $cssversion ?>"></script>
+<script src="/js/eztoast.js?v=<?= $cssversion ?>"></script>
+<script src="/js/formSubmittingLoader.js?v=<?= $cssversion ?>"></script>
 <script src="https://cdn.datatables.net/v/bs5/dt-3.0.3/datatables.min.js" integrity="sha384-U3G//lYwFPbrDV7w5uhOUSxHgb+hj1XYov+neDtWPWsO+xB38Puvo2sTlUSNw/bj" crossorigin="anonymous"></script>
 
 <script>
@@ -30,7 +30,7 @@
         scrollY: scrollYVar
     });
 </script>
-<script src="/js/dialogScript.js"></script>
+<script src="/js/dialogScript.js?v=<?= $cssversion ?>"></script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
 

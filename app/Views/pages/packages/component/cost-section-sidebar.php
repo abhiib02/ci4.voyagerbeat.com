@@ -83,7 +83,7 @@
             <?php endif; ?>
         </div>
 
-        <script src="/js/util-script.js"></script>
+        <script src="/js/util-script.js?v=<?= $cssversion ?>"></script>
         <?php
         $costing = [];
         for ($i = 1; $i <= 5; $i++) {
@@ -114,7 +114,7 @@
                                         'costing'   => $costing,
                                     ], JSON_HEX_TAG | JSON_HEX_AMP) ?>;
         </script>
-        <script src="/js/cost-sidebar.js">
+        <script src="/js/cost-sidebar.js?v=<?= $cssversion ?>">
 
         </script>
     <?php else: ?>

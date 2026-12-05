@@ -2,6 +2,7 @@
 
 /**
  * @var object $package
+ * @var string $cssversion
  */
 ?>
 <?php helper('packageImage'); ?>
@@ -9,7 +10,7 @@
 // Data Formatting
 $TAGS = explode(',', $package->TAGS);
 ?>
-<link rel="stylesheet" href="/css/package-detail-mobile.css?v=2.2">
+<link rel="stylesheet" href="/css/package-detail-mobile.css?v=<?= $cssversion ?>">
 <div>
 
     <div itemscope itemtype="<?= base_url(); ?>">
@@ -428,7 +429,7 @@ $TAGS = explode(',', $package->TAGS);
 
 <!-- Swiper JS -->
 
-<script src="/js/button_trigger_package.js"></script>
+<script src="/js/button_trigger_package.js?v=<?= $cssversion ?>"></script>
 <script>
     const shareButton = document.querySelector('.share-button');
     const shareDialog = document.querySelector('.share-dialog');
@@ -467,7 +468,7 @@ $TAGS = explode(',', $package->TAGS);
 <script>
     const PackageDates = '<?= $package->DATES ?>';
 </script>
-<script src="/js/package-dates.js"></script>
+<script src="/js/package-dates.js?v=<?= $cssversion ?>"></script>
 <script>
     const upperCard = document.getElementById('upperCard');
     const cornerCard = document.getElementById('cornerCard');
@@ -486,4 +487,4 @@ $TAGS = explode(',', $package->TAGS);
 <script>
     var PACKAGE_ID = <?= $package->PACKAGE_ID ?>;
 </script>
-<script src="/js/incVisitCount.js"></script>
+<script src="/js/incVisitCount.js?v=<?= $cssversion ?>"></script>
