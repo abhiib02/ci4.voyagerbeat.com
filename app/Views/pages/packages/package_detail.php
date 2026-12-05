@@ -39,18 +39,27 @@ $TAGS = explode(',', $package->TAGS);
                 <div class="swiper-slide">
                     <img src="<?= gdriveImage($package->PACKAGE_IMAGE, 1920) ?>" />
                 </div>
-                <div class="swiper-slide">
-                    <img src="<?= gdriveImage($package->IMAGE_1, 1920) ?>" />
-                </div>
-                <div class="swiper-slide">
-                    <img src="<?= gdriveImage($package->IMAGE_2, 1920) ?>" />
-                </div>
-                <div class="swiper-slide">
-                    <img src="<?= gdriveImage($package->IMAGE_3, 1920) ?>" />
-                </div>
-                <div class="swiper-slide">
-                    <img src="<?= gdriveImage($package->IMAGE_4, 1920) ?>" />
-                </div>
+                <?php if (!empty($package->IMAGE_1)): ?>
+                    <div class="swiper-slide">
+                        <img src="<?= gdriveImage($package->IMAGE_1, 1920) ?>" />
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($package->IMAGE_2)): ?>
+                    <div class="swiper-slide">
+                        <img src="<?= gdriveImage($package->IMAGE_2, 1920) ?>" />
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($package->IMAGE_3)): ?>
+                    <div class="swiper-slide">
+                        <img src="<?= gdriveImage($package->IMAGE_3, 1920) ?>" />
+                    </div>
+                <?php endif; ?>
+                <?php if (!empty($package->IMAGE_4)): ?>
+                    <div class="swiper-slide">
+                        <img src="<?= gdriveImage($package->IMAGE_4, 1920) ?>" />
+                    </div>
+                <?php endif; ?>
+
             </div>
             <div class="swiper-pagination"></div>
             <div class="swiper-overlay">
