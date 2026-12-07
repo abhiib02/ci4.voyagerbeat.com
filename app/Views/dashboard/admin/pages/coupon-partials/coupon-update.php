@@ -28,6 +28,10 @@ $coupon = $coupon ?? (object) [
             </select>
         </div>
         <div>
+            <label>Coupon Validity</label>
+            <input type="date" class="form-control" name="validity" id="" value="<?= $coupon->Coupon_Validity; ?>" required>
+        </div>
+        <div>
             <label>Personal Coupon</label>
             <select name="personal" id="personal" class="form-select" required>
                 <option value="<?= $coupon->Coupon_Personal; ?>" selected>

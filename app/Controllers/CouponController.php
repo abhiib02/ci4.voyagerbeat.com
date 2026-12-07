@@ -6,6 +6,7 @@ use App\Models;
 use App\Models\Package;
 use App\Models\Option;
 use App\Models\Coupon;
+use DateTime;
 use Config\Services;
 
 
@@ -33,12 +34,18 @@ class CouponController extends BaseController
 
     public function applyCouponAjax(string $code)
     {
-        if (!$this->CouponModel->claimCode($code)) {
-            // same shape your JS already understands
+        $codeDetails = $this->CouponModel->getCoupon($code);
+        $validity = (int) $this->checkValidity($codeDetails->Created_at, $codeDetails->Coupon_Validity);
+
+        if (!$codeDetails->Coupon_Validity) {
             return $this->response->setJSON([['Coupon_Count' => 0]]);
         }
-
-        $codeDetails = $this->CouponModel->getCouponJson($code);
+        if ($validity < 0) {
+            return $this->response->setJSON([['Coupon_Count' => 0]]);
+        }
+        if (!$this->CouponModel->claimCode($code)) {
+            return $this->response->setJSON([['Coupon_Count' => 0]]);
+        }
         return $this->response->setJSON($codeDetails);
     }
 
@@ -50,6 +57,7 @@ class CouponController extends BaseController
             'Coupon_Type'  => $this->request->getPost('type'),
             'Coupon_Worth' => $this->request->getPost('worth'),
             'Coupon_Count' => $this->request->getPost('count'),
+            'Coupon_Validity' => $this->request->getPost('validity'),
             'Coupon_Personal' => $this->request->getPost('personal'),
         ];
 
@@ -69,6 +77,7 @@ class CouponController extends BaseController
             'Coupon_Type'  => $this->request->getPost('type'),
             'Coupon_Worth' => $this->request->getPost('worth'),
             'Coupon_Count' => $this->request->getPost('count'),
+            'Coupon_Validity' => $this->request->getPost('validity'),
             'Coupon_Personal' => $this->request->getPost('personal'),
         ];
 
@@ -85,5 +94,18 @@ class CouponController extends BaseController
 
 
         return $this->RedirectWithtoast('Coupon Deleted', 'danger', 'dashboard/coupons');
+    }
+
+
+    //////////////////////////// Private Functions 
+
+
+    private function checkValidity(string $createdDate, string $ValidityDate)
+    {
+        $start = new DateTime($createdDate);
+        $end   = new DateTime($ValidityDate);
+
+        $interval = $start->diff($end);
+        return $interval->days * ($interval->invert ? -1 : 1);
     }
 }

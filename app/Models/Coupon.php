@@ -78,6 +78,10 @@ class Coupon extends Model
 
         return ($this->db->affectedRows() > 0) ? 1 : 0;
     }
+    public function getValidity(string $code)
+    {
+        return $this->select('Coupon_Validity')->where('Coupon_Code', $code)->first();
+    }
     public function claimCode(string $code): bool
     {
         $this->where('Coupon_Code', $code)

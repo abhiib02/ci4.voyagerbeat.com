@@ -15,6 +15,10 @@
             </select>
         </div>
         <div>
+            <label>Coupon Validity</label>
+            <input type="date" class="form-control" name="validity" id="" required>
+        </div>
+        <div>
             <label>Personal Coupon</label>
             <select name="personal" id="personal" class="form-select" required>
                 <option value="0" selected>No</option>
