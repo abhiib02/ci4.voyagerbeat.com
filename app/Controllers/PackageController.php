@@ -264,7 +264,7 @@ class PackageController extends BaseController
 
         $this->data['packages'] = $this->PackageModel->getPackagesByNights($nights);
         $this->data["name"] = $numNights . "Nights";
-        $this->data["title"] = $nights . " Packages | Voyagers Beat | Live to Travel";
+        $this->data["title"] = $nights . "Nights Packages | Voyagers Beat | Live to Travel";
         $this->data["meta_desc"] = "upcoming weekends, road trips and treks from Delhi. Join upcoming group trips from INDIA and experience seamless travel itineraries.#voyagersbeat";
         $this->data["canonical"] = "nights/$numNights";
 
@@ -277,7 +277,7 @@ class PackageController extends BaseController
 
         $this->data['packages'] = $this->PackageModel->getPackagesByNightsandLocation($nights, $locationVar);
         $this->data["name"] = "Week end ";
-        $this->data["title"] = $numNights . " Packages | Voyagers Beat | Live to Travel";
+        $this->data["title"] = "$numNights Nights Packages of $locationVar | Voyagers Beat | Live to Travel";
         $this->data["meta_desc"] = "upcoming weekends, road trips and treks from Delhi. Join upcoming group trips from INDIA and experience seamless travel itineraries.#voyagersbeat";
         $this->data["canonical"] = "nights/$numNights/$locationVar";
 
