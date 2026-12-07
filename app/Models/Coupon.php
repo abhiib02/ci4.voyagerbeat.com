@@ -18,6 +18,7 @@ class Coupon extends Model
         'Coupon_Type',
         'Coupon_Worth',
         'Coupon_Personal',
+        'Coupon_Validity',
         'Coupon_Count'
     ];
 
