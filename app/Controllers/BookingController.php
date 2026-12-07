@@ -36,6 +36,7 @@ class BookingController extends BaseController
     }
     public function Book(int $packageID)
     {
+        $this->data['noindex'] = 1;
         if (!auth('User') && !auth('Admin') && !auth('Employee') && !auth('Manager')) {
             return $this->RedirectWithtoast('Please Login to Book', 'info', '/login');
         }
@@ -220,6 +221,7 @@ class BookingController extends BaseController
     }
     public function BookingConfirmationForm(string $order_id)
     {
+        $this->data['noindex'] = 1;
         $this->data['order_id'] = $order_id;
         $this->data['title'] = 'Booking Confirmation Form';
         $this->data['meta_desc'] = 'After completing the payment, please fill out the required form and share a screenshot of the submitted form for confirmation. Your booking will be processed once the form has been successfully completed.';
