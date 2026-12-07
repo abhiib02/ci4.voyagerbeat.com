@@ -46,13 +46,25 @@ class UserController extends BaseController
         $rules = [
             'user_name' => 'required',
             'user_email' => 'required|valid_email',
+            'user_contact' => [
+                'label'  => 'Mobile Number',
+                'rules'  => 'required|numeric|exact_length[10]|is_unique[users.user_contact]',
+                'errors' => [
+                    'required'    => 'We need your mobile number to register your account.',
+                    'numeric'     => 'Please provide a valid numeric format for your {field}.',
+                    'exact_length' => 'Your {field} must be exactly 10 digits long.',
+                    'is_unique'   => 'Sorry, that{field} is already registered. Please use a different {field}.',
+                ]
+            ]
         ];
         if (!$this->validate($rules)) {
-            return $this->RedirectWithtoast('Invalid Data', 'danger', '/profile');
+            $errors = validation_errors();
+            return $this->RedirectWithtoast(json_encode($errors), 'danger', '/profile');
         }
         $user_id = (int) session()->get('id');
         $data['user_name'] = $this->request->getPost('user_name');
         $data['user_email'] = $this->request->getPost('user_email');
+        $data['user_contact'] = $this->request->getPost('user_contact');
 
         $this->UserModel->updateUserProfile($user_id, $data);
         return $this->RedirectWithtoast('Profile Updated', 'info', '/profile');

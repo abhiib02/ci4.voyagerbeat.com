@@ -26,15 +26,16 @@
                             <input type="email" class="form-control" id="email" name="user_email" value="<?= esc($user->user_email) ?>">
                             <label for="email">Email address</label>
                         </div>
+                        <div class="form-floating mb-3">
+                            <input type="number" inputmode="numeric" class="form-control" id="contact" name="user_contact" value="<?= esc($user->user_contact) ?>">
+                            <label for="contact">Contact</label>
+                        </div>
                     </form>
                     <div class="form-floating mb-3">
                         <input type="text" class="form-control" id="gender" value="<?= esc($user->user_gender) ?>" disabled>
                         <label for="Gender">Gender</label>
                     </div>
-                    <div class="form-floating mb-3">
-                        <input type="text" class="form-control" id="contact" value="<?= esc($user->user_contact) ?>" disabled>
-                        <label for="contact">Contact</label>
-                    </div>
+
                 </div>
                 <div class="col-md-6">
                     <div class="form-floating mb-3">
