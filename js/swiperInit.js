@@ -77,3 +77,12 @@ var swiper = new Swiper('.home-slider2', {
             dynamicBullets: true,
         },
     });
+    var swiper = new Swiper('.media_desktop', {
+        slidesPerView: 'auto',
+        centeredSlides: true,
+        spaceBetween: 30,
+        pagination: {
+          el: '.swiper-pagination',
+          clickable: true,
+        },
+      });

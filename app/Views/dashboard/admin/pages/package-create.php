@@ -60,7 +60,7 @@
 
 
 
-                <a href="packages" class="btn btn-sm btn-danger">Cancel</a>
+                <a href="packages-list" class="btn btn-sm btn-danger">Cancel</a>
 
             </div>
 
@@ -542,7 +542,7 @@
 
                         </div>
 
-                        <div class="col-lg-6">
+                        <div class="col-lg-3">
 
                             <div class="form-floating mb-3">
 
@@ -551,6 +551,20 @@
                                     placeholder="HOTEL_IMG_LINK" name="HOTEL_IMG_LINK" />
 
                                 <label for="HOTEL_IMG_LINK">Hotel Image Drive Link</label>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-lg-3">
+
+                            <div class="form-floating mb-3">
+
+                                <input class="form-control" type="text"
+
+                                    placeholder="AGE_LIMIT" name="AGE_LIMIT" value="18-40" />
+
+                                <label for="AGE_LIMIT">Age Limit</label>
 
                             </div>
 
@@ -966,7 +980,10 @@
 
 
                         <div class="col-lg-6">
-
+                            <button onclick="addMediaBtn()" class="btn btn-sm btn-primary" type="button">Add</button>
+                            <button onclick="RemoveMediaBtn()" class="btn btn-sm btn-secondary" type="button">Remove</button>
+                            <div id="mediaInputs"></div>
+                            <textarea name="MEDIA" id="mediaInputsJSON" style="field-sizing: content;" hidden></textarea>
                             <label for="IMAGE_1">Package photo/video(youtube) link 1</label>
 
                             <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1">
@@ -1031,11 +1048,6 @@
             </div>
 
         </div>
-
-
-
-
-
 </div>
 
 
@@ -1057,3 +1069,4 @@
 <script src="/js/json_util_script.js?v=<?= $cssversion ?>"></script>
 <script src="/js/itinerary_script.js?v=<?= $cssversion ?>"></script>
 <script src="/js/tags_badges_script.js?v=<?= $cssversion ?>"></script>
+<script src="/js/mediaInput_script.js?v=<?= $cssversion ?>"></script> 0

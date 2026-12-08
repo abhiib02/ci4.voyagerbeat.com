@@ -43,27 +43,18 @@ $TAGS = explode(',', $package->TAGS);
                     <div class="swiper-slide">
                         <?= imageLinkType($package->PACKAGE_IMAGE); ?>
                     </div>
-                    <?php if (!empty($package->IMAGE_1)): ?>
-                        <div class="swiper-slide">
-                            <?= imageLinkType($package->IMAGE_1); ?>
-                        </div>
-                    <?php endif; ?>
-                    <?php if (!empty($package->IMAGE_2)): ?>
-                        <div class="swiper-slide">
-                            <?= imageLinkType($package->IMAGE_2); ?>
-                        </div>
-                    <?php endif; ?>
-                    <?php if (!empty($package->IMAGE_3)): ?>
-                        <div class="swiper-slide">
-                            <?= imageLinkType($package->IMAGE_3); ?>
-                        </div>
-                    <?php endif; ?>
-                    <?php if (!empty($package->IMAGE_4)): ?>
-                        <div class="swiper-slide">
-                            <?= imageLinkType($package->IMAGE_4); ?>
-                        </div>
-                    <?php endif; ?>
-
+                    <?php $media = json_decode($package->MEDIA); ?>
+                    <?php foreach ($media as $item): ?>
+                        <?php if ($item->type == 'image'): ?>
+                            <div class="swiper-slide">
+                                <?php if (str_contains($item->url, 'drive.google.com')): ?>
+                                    <img src="<?= gdriveImage($item->url, 640) ?>" alt="">
+                                <?php else: ?>
+                                    <?= imageLinkType($item->url); ?>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
                 </div>
                 <div class="swiper-pagination"></div>
             </div>

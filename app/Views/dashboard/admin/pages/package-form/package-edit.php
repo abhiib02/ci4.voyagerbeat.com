@@ -303,13 +303,21 @@
                                 <label for="meta_desc">Meta Description *</label>
                             </div>
                         </div>
-                        <div class="col-lg-6">
+                        <div class="col-lg-3">
                             <div class="form-floating mb-3">
                                 <input class="form-control" type="text"
                                     placeholder="HOTEL_IMG_LINK" name="HOTEL_IMG_LINK" value="<?= $package->HOTEL_IMG_LINK ?>" />
                                 <label for="HOTEL_IMG_LINK">Hotel Image Drive Link</label>
                             </div>
                         </div>
+                        <div class="col-lg-3">
+                            <div class="form-floating mb-3">
+                                <input class="form-control" type="text"
+                                    placeholder="AGE_LIMIT" name="AGE_LIMIT" value="<?= $package->AGE_LIMIT ?>" />
+                                <label for="AGE_LIMIT">Age Limit</label>
+                            </div>
+                        </div>
+
                         <div class="col-lg-6">
                             <div class="form-floating mb-3">
                                 <input class="form-control" type="text" id="tags" placeholder="tag1,tag2,tag3, .." value="<?= $package->TAGS ?>" name="tags" />
@@ -527,16 +535,21 @@
                 </div>
                 <hr>
                 <div id="Miscupdate" class="">
-                    <h3>Misc Info </h3>
+
 
                     <div class="row">
                         <div class="col-lg-6">
+                            <h3>Misc Info </h3>
                             <textarea style="resize: none;" rows="20" cols="50" name="PACKAGE_MISC"
                                 class="materialize-textarea" placeholder="MISC INFO"><?= $package->PACKAGE_MISC ?></textarea>
                         </div>
 
                         <div class="col-lg-6">
-
+                            <h3>Media</h3>
+                            <button onclick="addMediaBtn()" class="btn btn-sm btn-primary" type="button">Add</button>
+                            <button onclick="RemoveMediaBtn()" class="btn btn-sm btn-secondary" type="button">Remove</button>
+                            <div id="mediaInputs"></div>
+                            <textarea name="MEDIA" id="mediaInputsJSON" style="field-sizing: content;" hidden><?= $package->MEDIA ?></textarea>
                             <label for="IMAGE_1">Package photo/video(youtube) link 1</label>
                             <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1" value="<?= $package->IMAGE_1 ?>">
 
@@ -610,3 +623,4 @@
 <script src="/js/itinerary_script.js?v=<?= $cssversion ?>"></script>
 <script src="/js/tags_badges_script.js?v=<?= $cssversion ?>"></script>
 <script src="/js/formSubmittingLoader.js?v=<?= $cssversion ?>"></script>
+<script src="/js/mediaInput_script.js?v=<?= $cssversion ?>"></script>

@@ -6,7 +6,7 @@
  * @var string $cssversion
  */
 ?>
-
+<?php helper('packageImage'); ?>
 <?php $cssversion = $cssversion ?? date('his'); ?>
 <link rel="stylesheet" href="/css/package-detail.css?v=<?= $cssversion ?>">
 <?php
@@ -39,26 +39,18 @@ $TAGS = explode(',', $package->TAGS);
                 <div class="swiper-slide">
                     <img src="<?= gdriveImage($package->PACKAGE_IMAGE, 1920) ?>" />
                 </div>
-                <?php if (!empty($package->IMAGE_1)): ?>
-                    <div class="swiper-slide">
-                        <img src="<?= gdriveImage($package->IMAGE_1, 1920) ?>" />
-                    </div>
-                <?php endif; ?>
-                <?php if (!empty($package->IMAGE_2)): ?>
-                    <div class="swiper-slide">
-                        <img src="<?= gdriveImage($package->IMAGE_2, 1920) ?>" />
-                    </div>
-                <?php endif; ?>
-                <?php if (!empty($package->IMAGE_3)): ?>
-                    <div class="swiper-slide">
-                        <img src="<?= gdriveImage($package->IMAGE_3, 1920) ?>" />
-                    </div>
-                <?php endif; ?>
-                <?php if (!empty($package->IMAGE_4)): ?>
-                    <div class="swiper-slide">
-                        <img src="<?= gdriveImage($package->IMAGE_4, 1920) ?>" />
-                    </div>
-                <?php endif; ?>
+                <?php $media = json_decode($package->MEDIA); ?>
+                <?php foreach ($media ?? []  as $item): ?>
+                    <?php if ($item->type == 'image'): ?>
+                        <div class="swiper-slide">
+                            <?php if (str_contains($item->url, 'drive.google.com')): ?>
+                                <img src="<?= gdriveImage($item->url, 1920) ?>" alt="">
+                            <?php else: ?>
+                                <?= imageLinkType($item->url); ?>
+                            <?php endif; ?>
+                        </div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
 
             </div>
             <div class="swiper-pagination"></div>
@@ -108,7 +100,7 @@ $TAGS = explode(',', $package->TAGS);
                     <?= view('pages/packages/component/quick-info') ?>
                 </div>
                 <div class="trip-includes">
-                    <?= view('pages/packages/component/quick-info2') ?>
+                    <?= view('pages/packages/component/quick-info2', ['age_limit' => $package->AGE_LIMIT]) ?>
                 </div>
                 <!-- Details Section -->
                 <div class="details-tabs mb-2">
@@ -300,6 +292,15 @@ $TAGS = explode(',', $package->TAGS);
                         <h5 class="">Frequently Asked Questions</h5>
                         <hr>
                         <?= view('pages/packages/component/faq-section', ['FAQS' => $package->PACKAGE_FAQ]) ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php if (!empty($package->MEDIA)): ?>
+                    <!-- Faq Section -->
+                    <div id="Media" class="outline-card style-border p-2 mb-2">
+                        <h5 class="">Images & Videos</h5>
+                        <hr>
+                        <?= view('pages/packages/component/media-section', ['MEDIA' => $package->MEDIA]) ?>
                     </div>
                 <?php endif; ?>
                 <div class="why-voyagers">

@@ -1,3 +1,9 @@
+<?php
+
+/**
+ * @var string $age_limit
+ */
+?>
 <div class="d-flex justify-content-evenly outline-card style-border mb-2">
     <div class="icon-card-package">
         <img loading="lazy" src="/assets/img/hotel.png" alt="" />
@@ -28,4 +34,11 @@
 
         <div class=""><b>Sightseeing</b></div>
     </div>
+    <?php if (!empty($age_limit)): ?>
+        <div class="icon-card-package">
+            <img loading="lazy" src="/assets/img/age_limit.png" alt="" />
+
+            <div class=""><b><?= $age_limit ?> Yrs</b></div>
+        </div>
+    <?php endif; ?>
 </div>

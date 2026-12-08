@@ -11,10 +11,10 @@ if (! function_exists('imageLinkType')) {
                 break;
             case (strpos($link, 'drive.google.com') > 0):
                 $gid = explode('/', $link)[5];
-                return "<img src=https://lh3.googleusercontent.com/d/$gid=w640-rw />";
+                return "<img data-fancybox src=https://lh3.googleusercontent.com/d/$gid=w640-rw />";
                 break;
             case ($link != null):
-                return "<img src=$link/>";
+                return "<img data-fancybox src=$link/>";
                 break;
         }
     }
