@@ -549,18 +549,18 @@
                             <button onclick="addMediaBtn()" class="btn btn-sm btn-primary" type="button">Add</button>
                             <button onclick="RemoveMediaBtn()" class="btn btn-sm btn-secondary" type="button">Remove</button>
                             <div id="mediaInputs"></div>
-                            <textarea name="MEDIA" id="mediaInputsJSON" style="field-sizing: content;" hidden><?= $package->MEDIA ?></textarea>
+                            <textarea name="MEDIA" id="mediaInputsJSON" style="field-sizing: content;" hidden><?= (!empty($package->MEDIA)) ? $package->MEDIA : '[]'; ?></textarea>
                             <label for="IMAGE_1">Package photo/video(youtube) link 1</label>
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1" value="<?= $package->IMAGE_1 ?>">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1" value="<?= $package->IMAGE_1 ?>" readonly>
 
                             <label for="IMAGE_2">Package photo/video(youtube) link 2</label>
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_2" value="<?= $package->IMAGE_2 ?>">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_2" value="<?= $package->IMAGE_2 ?>" readonly>
 
                             <label for="IMAGE_3">Package photo/video(youtube) link 3</label>
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_3" value="<?= $package->IMAGE_3 ?>">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_3" value="<?= $package->IMAGE_3 ?>" readonly>
 
                             <label for="IMAGE_4">Package photo/video(youtube) link 4</label>
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_4" value="<?= $package->IMAGE_4 ?>">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_4" value="<?= $package->IMAGE_4 ?>" readonly>
 
                         </div>
                     </div>

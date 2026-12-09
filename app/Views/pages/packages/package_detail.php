@@ -306,18 +306,16 @@ $TAGS = explode(',', $package->TAGS);
                 <div class="why-voyagers">
                     <?= view('pages/packages/component/why-voyager-info') ?>
                 </div>
-                <div class="similar-packages outline-card style-border p-2 hide-on-mobile">
-                    <div class="d-flex justify-content-between">
-                        <div>
-                            <h3 class="fw-bold">Recommended for You</h3>
+                <?php if (!empty($similarPackages)): ?>
+                    <div class="similar-packages outline-card style-border p-2 hide-on-mobile">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h3 class="fw-bold">Recommended for You</h3>
+                            </div>
                         </div>
-                        <div>
-                            <button id="carousel-prevBtn" class="btn btn-sm btn-dark"><i class='bx bx-left-arrow-alt'></i></button>
-                            <button id="carousel-nextBtn" class="btn btn-sm btn-dark"><i class='bx bx-right-arrow-alt'></i></button>
-                        </div>
+                        <?= view('pages/packages/component/similar-packages', ['similarPackages' => $similarPackages]) ?>
                     </div>
-                    <?= view('pages/packages/component/similar-packages', ['similarPackages' => $similarPackages]) ?>
-                </div>
+                <?php endif; ?>
             </div>
         </div>
 

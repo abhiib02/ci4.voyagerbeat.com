@@ -986,19 +986,19 @@
                             <textarea name="MEDIA" id="mediaInputsJSON" style="field-sizing: content;" hidden></textarea>
                             <label for="IMAGE_1">Package photo/video(youtube) link 1</label>
 
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_1" readonly>
 
                             <label for="IMAGE_2">Package photo/video(youtube) link 2</label>
 
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_2">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_2" readonly>
 
                             <label for="IMAGE_3">Package photo/video(youtube) link 3</label>
 
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_3">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_3" readonly>
 
                             <label for="IMAGE_4">Package photo/video(youtube) link 4</label>
 
-                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_4">
+                            <input class="form-control" type="text" placeholder="paste link here" name="IMAGE_4" readonly>
 
                         </div>
 
