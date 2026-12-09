@@ -44,7 +44,7 @@ $TAGS = explode(',', $package->TAGS);
                         <?= imageLinkType($package->PACKAGE_IMAGE); ?>
                     </div>
                     <?php $media = json_decode($package->MEDIA); ?>
-                    <?php foreach ($media as $item): ?>
+                    <?php foreach ($media ?? [] as $item): ?>
                         <?php if ($item->type == 'image'): ?>
                             <div class="swiper-slide">
                                 <?php if (str_contains($item->url, 'drive.google.com')): ?>
