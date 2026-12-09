@@ -12,7 +12,7 @@
 <div style="background: #19C26F;" class="grid-center  full-vh scroll-margin print-container " id="print-content-wrapper">
     <div class="grid-center container ">
         <br>
-        <div class="card w-100 p-3 mt-5">
+        <div class="card w-100 p-3 mb-5 ">
             <div class="d-flex justify-content-between align-content-center">
                 <div>
                     <img src="<?= env('app.LogoPath') ?>" width="80px" alt="">
