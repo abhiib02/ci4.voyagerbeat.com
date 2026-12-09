@@ -6,7 +6,7 @@
     ?>
     <style>
         .similarPackages {
-            width: 1000px;
+            width: 240px;
             height: 100%;
         }
 
