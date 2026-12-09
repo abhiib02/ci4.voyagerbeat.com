@@ -87,19 +87,15 @@ var swiper = new Swiper('.home-slider2', {
         },
       });
     var swiper = new Swiper('.similarPackages', {
-        effect: 'coverflow',
+         effect: 'cube',
         grabCursor: true,
-        centeredSlides: true,
-        slidesPerView: '3',
-        coverflowEffect: {
-          rotate: 50,
-          stretch: 0,
-          depth: 100,
-          modifier: 1,
-          slideShadows: false,
+        cubeEffect: {
+          shadow: true,
+          slideShadows: true,
+          shadowOffset: 20,
+          shadowScale: 0.94,
         },
         pagination: {
           el: '.swiper-pagination',
-          clickable: true,
         },
       });
