@@ -25,6 +25,9 @@
                     <button aria-label="Book this package now" class="btn btn-lg btn-theme btn-success" data-bs-toggle="modal" data-bs-target="#LoginPopup">
                         Book Now <i class='bx bx-right-arrow-alt'></i>
                     </button>
+                    <?php if (!$package->REQUEST_PRICE): ?>
+                        <button aria-label="Check Prices" type="button" class="btn btn-lg btn-theme btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
+                    <?php endif; ?>
                 </div>
 
             <?php endif; ?>

@@ -113,9 +113,13 @@ $TAGS = explode(',', $package->TAGS);
 
         <section class="container mb-3" id="costing">
             <p class=" fw-bold my-1 text-capitalize">Costing</p>
-            <div class="d-grid gap-2">
-                <button aria-label="Check Prices" type="button" class="btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
-            </div>
+
+            <?php if (!$package->REQUEST_PRICE): ?>
+                <div class="d-grid gap-2">
+                    <button aria-label="Check Prices" type="button" class="btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
+                </div>
+            <?php endif; ?>
+
             <?= view('pages/packages/component/cost-section-sidebar', ['package' => $package]) ?>
         </section>
         <section class="container mb-3" id="dates">
