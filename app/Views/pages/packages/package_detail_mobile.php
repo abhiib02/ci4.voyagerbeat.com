@@ -110,8 +110,12 @@ $TAGS = explode(',', $package->TAGS);
                 </a>
             </div>
         </section>
+
         <section class="container mb-3" id="costing">
             <p class=" fw-bold my-1 text-capitalize">Costing</p>
+            <div class="d-grid gap-2">
+                <button aria-label="Check Prices" type="button" class="btn btn-lg btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
+            </div>
             <?= view('pages/packages/component/cost-section-sidebar', ['package' => $package]) ?>
         </section>
         <section class="container mb-3" id="dates">
@@ -411,6 +415,7 @@ $TAGS = explode(',', $package->TAGS);
         <?php endif; ?>
     </div>
 </div>
+<?= view('pages/component/check-prices-popup', ['package' => $package]) ?>
 <div class="corner-anchor" in-view="is-inview">
     <a class="small-icon-card text-decoration-none cornerPos" id="cornerCard" style="--smallIconCardbg:var(--maincolor);--smallIconColor:var(--text-color);" href="#quick-info">
         <?php $PriceIconCard($package->REQUEST_PRICE, $package->PRICE_1); ?>
