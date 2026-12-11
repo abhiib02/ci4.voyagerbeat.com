@@ -312,15 +312,31 @@
 <?= view('pages/booking/booking-shared-script'); ?>
 <?= view('dashboard/shared-script'); ?>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/codemirror.js" integrity="sha512-4i/wqLBUQRN1JXTwHTYjnZXUVi57tiOAMehaWWLqCXJpaIz9tgtOKJuEPUuBZ0+G7Bh/XJIsU/+gTCHBOWlFTw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/autorefresh.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/6.65.7/addon/display/autorefresh.min.js" integrity="sha512-vAsKB7xXQAWMn5kcwda0HkFVKUxSYwrmrGprVhmbGFNAG1Ij+2epT3zzdwjHTJyDsKXsiEdrUdhIxh7loHyX+A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-    // Convert the textarea into a CodeMirror instance
     var editor = CodeMirror.fromTextArea(document.getElementById("codemirror-editor"), {
-        lineNumbers: true, // Show line numbers
+        lineNumbers: true,
         autoRefresh: true,
-        mode: "javascript", // Set programming language syntax
-        theme: "dracula", // Apply the loaded dark theme
+        mode: {
+            name: "javascript",
+            json: true
+        },
+        theme: "dracula",
         tabSize: 4, // Tab indentation spacing
         lineWrapping: true // Wrap long lines
     });
+
+    function formatJSON() {
+        var errorBox = document.getElementById("json-error");
+        try {
+            var parsed = JSON.parse(editor.getValue());
+            editor.setValue(JSON.stringify(parsed, null, 4)); // 4-space indent
+            errorBox.textContent = "";
+        } catch (e) {
+            errorBox.textContent = "Invalid JSON: " + e.message;
+        }
+    }
+    // Optional: format on load
+    formatJSON();
 </script>
