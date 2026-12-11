@@ -120,7 +120,7 @@
     const errorDisplay = document.getElementById('errorMessage');
 
     // Define your allowed extensions
-    const allowedExtensions = ['jpg', 'jpeg', 'png', 'pdf'];
+    const allowedExtensions = ['jpg', 'jpeg', 'png'];
 
     // Loop through each input and attach the validation listener
     fileInputs.forEach(input => {
@@ -136,7 +136,7 @@
 
                 // Validate the extension
                 if (!allowedExtensions.includes(fileExtension)) {
-                    errorDisplay.textContent = `Invalid file type: "${file.name}". Only .jpg, .jpeg, .png, and .pdf are allowed.`;
+                    errorDisplay.textContent = `Invalid file type: "${file.name}". Only .jpg, .jpeg, .png are allowed.`;
 
                     // Clear the value of this specific input field
                     this.value = '';

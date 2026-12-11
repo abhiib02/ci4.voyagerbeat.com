@@ -13,7 +13,6 @@ use CodeIgniter\Log\Logger;
 use Config\Logger as LoggerConfig;
 
 
-
 class BookingController extends BaseController
 {
     public array $data;
