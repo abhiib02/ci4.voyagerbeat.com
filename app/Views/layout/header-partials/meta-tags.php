@@ -28,6 +28,10 @@ $canonical = (isset($canonical)) ? $canonical : '';
 <meta property="og:type" content="<?= $OGtype ?>">
 <meta property="og:title" content="<?= $OGtitle ?>">
 <meta property="og:description" content="<?= $OGmetadesc ?>">
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Booking Confirmation Form" />
+<meta property="og:image:secure_url" content=<?= $OGurl ?> />
 <meta property="og:image" content="<?= $OGimage ?>">
 <meta property="og:logo" content="<?= $OGimage ?>" />
 
