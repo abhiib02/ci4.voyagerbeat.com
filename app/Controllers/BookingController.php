@@ -318,19 +318,19 @@ class BookingController extends BaseController
 
 
         $customerFilledData = [
-            'user_id' => $user_id,
-            'name' => $this->request->getPost('name'),
-            'email' => $this->request->getPost('email'),
-            'contact_trip' => $this->request->getPost('contact_trip'),
-            'contact_alt' => $this->request->getPost('contact_alt'),
-            'gender' => $this->request->getPost('gender'),
-            'trip_type' => $this->request->getPost('trip_type'),
-            'date' => $this->request->getPost('date'),
-            'travelmode' => $this->request->getPost('travelmode'),
-            'pax_details' => $updatedPaxDetails,
-            'address' => $this->request->getPost('address'),
-            'heard' => $this->request->getPost('heard'),
-            'status' => 'Pending',
+            'user_id'         => $user_id,
+            'name'            => $this->request->getPost('name'),
+            'email'           => $this->request->getPost('email'),
+            'contact_trip'    => $this->request->getPost('contact_trip'),
+            'contact_alt'     => $this->request->getPost('contact_alt'),
+            'gender'          => $this->request->getPost('gender'),
+            'trip_type'       => $this->request->getPost('trip_type'),
+            'date'            => $this->request->getPost('date'),
+            'travelmode'      => $this->request->getPost('travelmode'),
+            'pax_details'     => $updatedPaxDetails,
+            'address'         => $this->request->getPost('address'),
+            'heard'           => $this->request->getPost('heard'),
+            'status'          => 'Pending',
             'customer_access' => 0
         ];
 
@@ -367,12 +367,12 @@ class BookingController extends BaseController
         if (!$user) {
             $generatedPassword = $this->generateRandomPassword();
             $AccountData = [
-                'user_name' => $name,
-                'user_email' => $email,
+                'user_name'    => $name,
+                'user_email'   => $email,
                 'user_contact' => $contact,
-                'password' => password_hash($generatedPassword, PASSWORD_DEFAULT),
-                'role' => 0, // Assuming 0 is the role for customers
-                'status' => 1, // Assuming 1 is the status for active customers
+                'password'     => password_hash($generatedPassword, PASSWORD_DEFAULT),
+                'role'         => 0, // 0 is the role for customers
+                'status'       => 1, // 1 is the status for active customers
             ];
             return $this->UserModel->insertUser($AccountData);
         }
@@ -525,25 +525,25 @@ class BookingController extends BaseController
     public function update_booking_process()
     {
         $rules = [
-            'ID' => 'required|integer',
-            'agent' => 'required|integer',
-            'package_id' => 'required|integer',
-            'package_name' => 'required',
-            'name' => 'required',
-            'email' => 'required|valid_email',
-            'gender' => 'required|in_list[Male,Female,Other]',
-            'contact_trip' => 'required|numeric|min_length[10]|max_length[10]',
-            'contact_alt' => 'required|numeric|min_length[10]|max_length[10]|differs[contact_trip]',
-            'address' => 'required',
-            'trip_type' => 'required|in_list[community,personalised]',
-            'date' => 'required',
-            'travelmode' => 'required',
-            'gst_include' => 'required',
-            'adults' => 'required',
-            'pax_details' => 'required',
-            'perPersonCost' => 'required',
-            'perPersonSharing' => 'required',
-            'amount' => 'required',
+            'ID'                 => 'required|integer',
+            'agent'              => 'required|integer',
+            'package_id'         => 'required|integer',
+            'package_name'       => 'required',
+            'name'               => 'required',
+            'email'              => 'required|valid_email',
+            'gender'             => 'required|in_list[Male,Female,Other]',
+            'contact_trip'       => 'required|numeric|min_length[10]|max_length[10]',
+            'contact_alt'        => 'required|numeric|min_length[10]|max_length[10]|differs[contact_trip]',
+            'address'            => 'required',
+            'trip_type'          => 'required|in_list[community,personalised]',
+            'date'               => 'required',
+            'travelmode'         => 'required',
+            'gst_include'        => 'required',
+            'adults'             => 'required',
+            'pax_details'        => 'required',
+            'perPersonCost'      => 'required',
+            'perPersonSharing'   => 'required',
+            'amount'             => 'required',
             'total_package_cost' => 'required',
         ];
         if (! $this->validate($rules)) {
@@ -555,24 +555,24 @@ class BookingController extends BaseController
         }
         $ID = $this->request->getPost('ID');
         $patchedData = [
-            'name' => $this->request->getPost('name'),
-            'email' => $this->request->getPost('email'),
-            'gender' => $this->request->getPost('gender'),
-            'package_id' => $this->request->getPost('package_id'),
-            'agent' => $this->request->getPost('agent'),
-            'package_name' => $this->request->getPost('package_name'),
-            'contact_trip' => $this->request->getPost('contact_trip'),
-            'contact_alt' => $this->request->getPost('contact_alt'),
-            'address' => $this->request->getPost('address'),
-            'trip_type' => $this->request->getPost('trip_type'),
-            'date' => $this->request->getPost('date'),
-            'travelmode' => $this->request->getPost('travelmode'),
-            'gst_include' => $this->request->getPost('gst_include'),
-            'adults' => $this->request->getPost('adults'),
-            'pax_details' => $this->request->getPost('pax_details'),
-            'perPersonCost' => $this->request->getPost('perPersonCost'),
-            'perPersonSharing' => $this->request->getPost('perPersonSharing'),
-            'amount' => $this->request->getPost('amount'),
+            'name'               => $this->request->getPost('name'),
+            'email'              => $this->request->getPost('email'),
+            'gender'             => $this->request->getPost('gender'),
+            'package_id'         => $this->request->getPost('package_id'),
+            'agent'              => $this->request->getPost('agent'),
+            'package_name'       => $this->request->getPost('package_name'),
+            'contact_trip'       => $this->request->getPost('contact_trip'),
+            'contact_alt'        => $this->request->getPost('contact_alt'),
+            'address'            => $this->request->getPost('address'),
+            'trip_type'          => $this->request->getPost('trip_type'),
+            'date'               => $this->request->getPost('date'),
+            'travelmode'         => $this->request->getPost('travelmode'),
+            'gst_include'        => $this->request->getPost('gst_include'),
+            'adults'             => $this->request->getPost('adults'),
+            'pax_details'        => $this->request->getPost('pax_details'),
+            'perPersonCost'      => $this->request->getPost('perPersonCost'),
+            'perPersonSharing'   => $this->request->getPost('perPersonSharing'),
+            'amount'             => $this->request->getPost('amount'),
             'total_package_cost' => $this->request->getPost('total_package_cost'),
         ];
         $this->BookingModel->updateConfirmedBookingByID($ID, $patchedData);
