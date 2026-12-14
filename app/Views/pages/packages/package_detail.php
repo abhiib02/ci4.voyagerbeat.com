@@ -39,7 +39,7 @@ $TAGS = explode(',', $package->TAGS);
                 <div class="swiper-slide">
                     <img src="<?= gdriveImage($package->PACKAGE_IMAGE, 1920) ?>" />
                 </div>
-                <?php $media = json_decode($package->MEDIA ?? '[]', true) ?: []; ?>
+                <?php $media = json_decode($package->MEDIA ?? '[]') ?: []; ?>
                 <?php foreach ($media ?? []  as $item): ?>
                     <?php if ($item->type == 'image'): ?>
                         <div class="swiper-slide">
