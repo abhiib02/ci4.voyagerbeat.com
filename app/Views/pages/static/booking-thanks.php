@@ -219,6 +219,10 @@
                                                 <span class="text-muted">Cost </span>
                                                 <span><?= $pax->cost ?? '' ?></span>
                                             </li>
+                                            <li class="list-group-item d-flex justify-content-between">
+                                                <span class="text-muted">Boarding City / Drop Point </span>
+                                                <span><?= $pax->boarding_city ?? '' ?> / <?= $pax->drop_point ?? '' ?></span>
+                                            </li>
                                         </ul>
                                     </div>
                                 </div>
