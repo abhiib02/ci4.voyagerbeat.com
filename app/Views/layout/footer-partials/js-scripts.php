@@ -1,3 +1,11 @@
+<?php
+
+/**
+ * @var string $cssversion
+ */
+?>
+<?php $cssversion = $cssversion ?? '1';
+?>
 <script src="/js/ImgPlaceholder.js?v=<?= $cssversion ?>" defer></script>
 <script src="https://unpkg.com/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous" defer></script>
 <script src="/js/util-script.js?v=<?= $cssversion ?>" defer></script>
