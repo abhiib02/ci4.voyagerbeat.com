@@ -20,8 +20,8 @@ class OptionsController extends BaseController
     {
         // 1. Validate input FIRST
         $rules = [
-            'name'    => 'required',
-            'value' => 'required',
+            'name'     => 'required',
+            'value'    => 'required',
             'datatype' => 'required|in_list[TEXT,JSON,NUMBER]',
         ];
         if (!$this->validate($rules)) {

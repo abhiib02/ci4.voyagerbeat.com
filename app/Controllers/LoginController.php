@@ -87,13 +87,13 @@ class LoginController extends BaseController
 
 
         $LoggedInData = [
-            'id' => $user->user_id,
-            'name' => $user->user_name,
-            'email' => $user->user_email,
-            'contact' => $user->user_contact,
-            'gender' => $user->user_gender,
+            'id'        => $user->user_id,
+            'name'      => $user->user_name,
+            'email'     => $user->user_email,
+            'contact'   => $user->user_contact,
+            'gender'    => $user->user_gender,
             'logged_in' => true,
-            'role' => (int)$user->role,
+            'role'      => (int)$user->role,
         ];
 
         $this->session->set($LoggedInData);

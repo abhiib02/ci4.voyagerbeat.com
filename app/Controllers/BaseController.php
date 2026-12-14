@@ -59,19 +59,19 @@ abstract class BaseController extends Controller
 
         //Caching Nav Data As it will be used on every page ⬇
         $cacheKeys = [
-            'navDataLadakh' => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'leh'),
-            'navDataSpiti' => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'spiti'),
+            'navDataLadakh'        => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'leh'),
+            'navDataSpiti'         => fn() => $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_DAYS,BADGE', 'LOCATION', 'spiti'),
             'navDataInternational' => fn() => $this->PackageModel->getAllDistinctCountry(),
-            'navDataStates' => fn() => $this->PackageModel->getAllDistinctStates(),
-            'navDataPackageType' => fn() => $this->PackageModel->getAllDistinctType(),
-            'navDataHoneymoon' => fn() => $this->PackageModel->getPackagesByTagForNav('honeymoon'),
+            'navDataStates'        => fn() => $this->PackageModel->getAllDistinctStates(),
+            'navDataPackageType'   => fn() => $this->PackageModel->getAllDistinctType(),
+            'navDataHoneymoon'     => fn() => $this->PackageModel->getPackagesByTagForNav('honeymoon'),
             'AllPackagesNameAndID' => fn() => $this->PackageModel->getAllPackagesNameAndID(),
-            'defaultContact' => fn() => $this->OptionModel->getOptionValue('contact'),
-            'defaultmails' => fn() => $this->OptionModel->getOptionValue('mails'),
-            'AnnouncementText' => fn() => $this->OptionModel->getOptionValue('AnnouncementText'),
-            'AnnouncementLink' => fn() => $this->OptionModel->getOptionValue('AnnouncementLink'),
-            'PopupSwitch' => fn() => $this->OptionModel->getOptionValue('PopupSwitch'),
-            'cssversion' => fn() => $this->OptionModel->getOptionValue('cssversion'),
+            'defaultContact'       => fn() => $this->OptionModel->getOptionValue('contact'),
+            'defaultmails'         => fn() => $this->OptionModel->getOptionValue('mails'),
+            'AnnouncementText'     => fn() => $this->OptionModel->getOptionValue('AnnouncementText'),
+            'AnnouncementLink'     => fn() => $this->OptionModel->getOptionValue('AnnouncementLink'),
+            'PopupSwitch'          => fn() => $this->OptionModel->getOptionValue('PopupSwitch'),
+            'cssversion'           => fn() => $this->OptionModel->getOptionValue('cssversion'),
         ];
 
         foreach ($cacheKeys as $cacheKey => $callback) {

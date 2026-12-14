@@ -439,7 +439,7 @@ class PackageController extends BaseController
 
         $DataArr = [
             'PACKAGE_NAME'      => $this->request->getPost('package_name'),
-            'SLUG'      => $this->request->getPost('slug'),
+            'SLUG'              => $this->request->getPost('slug'),
             'PACKAGE_PDF'       => $newPDFName,
             'PICKNDROP'         => $this->request->getPost('PICKNDROP'),
             'PACKAGE_DAYS'      => $this->request->getPost('days'),

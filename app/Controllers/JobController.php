@@ -22,13 +22,13 @@ class JobController extends BaseController
 
         $data = [
 
-            'JOB_TITLE'  => $this->request->getPost('JOB_TITLE'),
-            'OPENING_COUNT'  => $this->request->getPost('OPENING_COUNT'),
+            'JOB_TITLE'       => $this->request->getPost('JOB_TITLE'),
+            'OPENING_COUNT'   => $this->request->getPost('OPENING_COUNT'),
             'G_FORM_LINK_INT' => $this->request->getPost('G_FORM_LINK_INT'),
             'G_FORM_LINK_JOB' => $this->request->getPost('G_FORM_LINK_JOB'),
-            'JOB_SKILL' => $this->request->getPost('JOB_SKILL'),
-            'JOB_QUAL' => $this->request->getPost('JOB_QUAL'),
-            'JOB_ROLES' => $this->request->getPost('JOB_ROLES'),
+            'JOB_SKILL'       => $this->request->getPost('JOB_SKILL'),
+            'JOB_QUAL'        => $this->request->getPost('JOB_QUAL'),
+            'JOB_ROLES'       => $this->request->getPost('JOB_ROLES'),
         ];
 
         $this->JobModel->addJob($data);
@@ -44,13 +44,13 @@ class JobController extends BaseController
 
         $data = [
 
-            'JOB_TITLE'  => $this->request->getPost('JOB_TITLE'),
-            'OPENING_COUNT'  => $this->request->getPost('OPENING_COUNT'),
+            'JOB_TITLE'       => $this->request->getPost('JOB_TITLE'),
+            'OPENING_COUNT'   => $this->request->getPost('OPENING_COUNT'),
             'G_FORM_LINK_INT' => $this->request->getPost('G_FORM_LINK_INT'),
             'G_FORM_LINK_JOB' => $this->request->getPost('G_FORM_LINK_JOB'),
-            'JOB_SKILL' => $this->request->getPost('JOB_SKILL'),
-            'JOB_QUAL' => $this->request->getPost('JOB_QUAL'),
-            'JOB_ROLES' => $this->request->getPost('JOB_ROLES'),
+            'JOB_SKILL'       => $this->request->getPost('JOB_SKILL'),
+            'JOB_QUAL'        => $this->request->getPost('JOB_QUAL'),
+            'JOB_ROLES'       => $this->request->getPost('JOB_ROLES'),
         ];
 
         $this->JobModel->updateJob($JOB_ID, $data);

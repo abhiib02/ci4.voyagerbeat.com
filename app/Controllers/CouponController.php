@@ -53,10 +53,10 @@ class CouponController extends BaseController
     {
 
         $data = [
-            'Coupon_Code'  => $this->request->getPost('code'),
-            'Coupon_Type'  => $this->request->getPost('type'),
-            'Coupon_Worth' => $this->request->getPost('worth'),
-            'Coupon_Count' => $this->request->getPost('count'),
+            'Coupon_Code'     => $this->request->getPost('code'),
+            'Coupon_Type'     => $this->request->getPost('type'),
+            'Coupon_Worth'    => $this->request->getPost('worth'),
+            'Coupon_Count'    => $this->request->getPost('count'),
             'Coupon_Validity' => $this->request->getPost('validity'),
             'Coupon_Personal' => $this->request->getPost('personal'),
         ];
@@ -72,11 +72,11 @@ class CouponController extends BaseController
         $couponID = $this->request->getPost('id');
 
         $data = [
-            'Coupon_ID'    => $couponID,
-            'Coupon_Code'  => $this->request->getPost('code'),
-            'Coupon_Type'  => $this->request->getPost('type'),
-            'Coupon_Worth' => $this->request->getPost('worth'),
-            'Coupon_Count' => $this->request->getPost('count'),
+            'Coupon_ID'       => $couponID,
+            'Coupon_Code'     => $this->request->getPost('code'),
+            'Coupon_Type'     => $this->request->getPost('type'),
+            'Coupon_Worth'    => $this->request->getPost('worth'),
+            'Coupon_Count'    => $this->request->getPost('count'),
             'Coupon_Validity' => $this->request->getPost('validity'),
             'Coupon_Personal' => $this->request->getPost('personal'),
         ];
