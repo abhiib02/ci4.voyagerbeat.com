@@ -28,7 +28,7 @@ class UserController extends BaseController
         $this->PackageModel = new Package();
         $this->OptionModel = new Option();
         $this->data['Contact'] = $this->OptionModel->getOptionValue('contact');
-        $this->data['permanentAdmins'] = explode(',', $this->OptionModel->getOptionValue('permanentAdminIDs'));
+        // $this->data['permanentAdmins'] = explode(',', $this->OptionModel->getOptionValue('permanentAdminIDs'));
     }
     public function index()
     {
@@ -91,9 +91,9 @@ class UserController extends BaseController
 
     public function revokeAdminAndEmployeeRole(int $id)
     {
-        if (in_array($id, $this->data['permanentAdmins'])) {
-            return $this->RedirectWithtoast('Cant Revoke Admin of this user', 'danger', '/dashboard/users-list');
-        }
+        // if (in_array($id, $this->data['permanentAdmins'])) {
+        //     return $this->RedirectWithtoast('Cant Revoke Admin of this user', 'danger', '/dashboard/users-list');
+        // }
         $modelMsg = $this->UserModel->RemoveAdminAndEmployee($id);
         return $this->RedirectWithtoast('UserID:' . $id . ' ' . 'Role Revoked', 'Warning', '/dashboard/users-list');
     }
@@ -109,9 +109,9 @@ class UserController extends BaseController
     }
     public function deleteUser(int $id)
     {
-        if (in_array($id, $this->data['permanentAdmins'])) {
-            return $this->RedirectWithtoast('Cannot Delete This User', 'danger', '/dashboard/users-list');
-        }
+        // if (in_array($id, $this->data['permanentAdmins'])) {
+        //     return $this->RedirectWithtoast('Cannot Delete This User', 'danger', '/dashboard/users-list');
+        // }
         $modelMsg = $this->UserModel->delUser($id);
         return $this->RedirectWithtoast('User Deleted', 'danger', '/dashboard/users-list');
     }
