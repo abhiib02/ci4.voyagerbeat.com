@@ -2,12 +2,9 @@
 
 namespace App\Controllers;
 
-
 use App\Models\User;
 use App\Models\Package;
-use App\Models\Destination;
 use App\Models\Option;
-use CodeIgniter\Session\Session;
 
 use Config\Services;
 
@@ -24,11 +21,9 @@ class UserController extends BaseController
     public function __construct()
     {
         $this->UserModel = new User();
-
         $this->PackageModel = new Package();
         $this->OptionModel = new Option();
         $this->data['Contact'] = $this->OptionModel->getOptionValue('contact');
-        // $this->data['permanentAdmins'] = explode(',', $this->OptionModel->getOptionValue('permanentAdminIDs'));
     }
     public function index()
     {
@@ -91,9 +86,6 @@ class UserController extends BaseController
 
     public function revokeAdminAndEmployeeRole(int $id)
     {
-        // if (in_array($id, $this->data['permanentAdmins'])) {
-        //     return $this->RedirectWithtoast('Cant Revoke Admin of this user', 'danger', '/dashboard/users-list');
-        // }
         $modelMsg = $this->UserModel->RemoveAdminAndEmployee($id);
         return $this->RedirectWithtoast('UserID:' . $id . ' ' . 'Role Revoked', 'Warning', '/dashboard/users-list');
     }
@@ -109,9 +101,6 @@ class UserController extends BaseController
     }
     public function deleteUser(int $id)
     {
-        // if (in_array($id, $this->data['permanentAdmins'])) {
-        //     return $this->RedirectWithtoast('Cannot Delete This User', 'danger', '/dashboard/users-list');
-        // }
         $modelMsg = $this->UserModel->delUser($id);
         return $this->RedirectWithtoast('User Deleted', 'danger', '/dashboard/users-list');
     }
@@ -132,7 +121,7 @@ class UserController extends BaseController
         $user_id = (int) $this->request->getPost('user_id');
         $password = $this->request->getPost('password');
         $this->UserModel->changePasswordByAdmin($user_id, $password);
-        return $this->RedirectWithtoast('UserID:' . $user_id . ' Password Changed', 'Success', '/dashboard/users-list');
+        return $this->RedirectWithtoast('UserID:' . (string)$user_id . ' Password Changed', 'Success', '/dashboard/users-list');
     }
 
     public function forgotpass()
@@ -165,15 +154,13 @@ class UserController extends BaseController
     }
     public function resetform()
     {
-        $this->data['noindex'] = 1;
         $UserModel = new User();
+        $this->data['noindex'] = 1;
         $token = $this->request->getVar('token');
-        $tokenExist = $UserModel->isTokenExist($token);
-        if (!$tokenExist) {
+        if (!$UserModel->isTokenExist($token)) {
             return $this->RedirectWithtoast('Invalid Link', 'danger', '/login');
         }
         $this->data["token"] = $token;
-
         return $this->Render_page('reset-password', $this->data);
     }
 

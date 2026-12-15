@@ -3,9 +3,6 @@
 namespace App\Controllers;
 
 use Config\Services;
-use App\Models\Booking;
-use App\Models\Option;
-use App\Models\Coupon;
 use CodeIgniter\Session\Session;
 
 class EmailController extends BaseController

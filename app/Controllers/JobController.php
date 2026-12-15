@@ -13,10 +13,6 @@ class JobController extends BaseController
     {
         $this->JobModel = new Job();
     }
-    public function index()
-    {
-        //
-    }
     public function createJobProcess()
     {
 
