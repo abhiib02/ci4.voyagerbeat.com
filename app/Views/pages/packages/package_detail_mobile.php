@@ -43,7 +43,7 @@ $TAGS = explode(',', $package->TAGS);
                     <div class="swiper-slide">
                         <?= imageLinkType($package->PACKAGE_IMAGE); ?>
                     </div>
-                    <?php $media = json_decode($package->MEDIA); ?>
+                    <?php $media = json_decode($package->MEDIA ?? '[]') ?: []; ?>
                     <?php foreach ($media ?? [] as $item): ?>
                         <?php if ($item->type == 'image'): ?>
                             <div class="swiper-slide">
