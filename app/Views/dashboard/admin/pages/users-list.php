@@ -35,6 +35,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                                 <th>Customer Name</th>
                                 <th>Customer Email</th>
                                 <th>Customer Contact</th>
+                                <th>Bookings Count</th>
                                 <th>Balance Points</th>
                                 <th>Customer Status</th>
                                 <th>Action</th>
@@ -48,6 +49,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                                     <td><?= $customer->user_name ?></td>
                                     <td><?= $customer->user_email ?></td>
                                     <td><?= $customer->user_contact ?></td>
+                                    <td><?= $customer->BOOKING_COUNT ?></td>
                                     <td><?= $customer->POINTS ?></td>
                                     <td><?= $customer->status == 1 ? 'Active' : 'Inactive' ?></td>
                                     <td>

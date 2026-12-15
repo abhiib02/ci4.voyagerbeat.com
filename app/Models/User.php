@@ -72,9 +72,11 @@ class User extends Model
 
     public function getAllCustomerswithPoints(): array
     {
-        return $this->select('users.*,user_points.points_balance as POINTS')
+        return $this->select('users.*,user_points.points_balance as POINTS,COUNT(bookings_table.user_id) AS BOOKING_COUNT')
             ->join('user_points', 'user_points.user_id = users.user_id', 'left')
+            ->join('bookings_table', 'bookings_table.user_id = users.user_id', 'left')
             ->where('users.role', 0)
+            ->groupBy('users.user_id, user_points.points_balance')
             ->orderBy('users.user_id', 'DESC')
             ->findAll();
     }
