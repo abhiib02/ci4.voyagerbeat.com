@@ -811,6 +811,8 @@ class PackageController extends BaseController
     }
     public function json_packages_livetotravel()
     {
+        header("Access-Control-Allow-Origin: https://voyagersbeat.in");
+        header('Content-Type: application/json; charset=utf-8');
         $this->data['packages'] = $this->PackageModel->getpackages_json_livetotravel();
         if (!$this->data['packages']) {
             return $this->response->setJSON([
