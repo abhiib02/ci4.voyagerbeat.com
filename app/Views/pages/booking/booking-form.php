@@ -895,9 +895,9 @@
                         }
                     });
                     const data = await res.json();
-                    const codeData = Array.isArray(data) ? data[0] : null;
+                    const codeData = Array.isArray(data) ? data[0] : data;
 
-                    // Server returns [{Coupon_Count: 0}] when claim fails, so check for worth instead
+                    // Failed claims come back without Coupon_Worth (e.g. [{Coupon_Count: 0}] or an error object)
                     if (!codeData || codeData.Coupon_Worth === undefined) {
                         runToast('Coupon expired or invalid', 'danger');
                         return;
