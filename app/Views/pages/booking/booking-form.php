@@ -431,7 +431,7 @@
             const pkg = reactive({
                 PACKAGE_ID: <?= $package->PACKAGE_ID ?>,
                 PACKAGE_NAME: '<?= $package->PACKAGE_NAME ?>',
-                BOOKING_AMOUNT: <?= $package->BOOKING_AMOUNT ?: BOOKING_AMOUNT ?>,
+                BOOKING_AMOUNT: <?= $package->BOOKING_AMOUNT ?>,
                 SPACIAL_OFFER: <?= $package->SPACIAL_OFFER ?>,
                 CUSTOM_TRIP: <?= $package->CUSTOM_TRIP ?>,
                 DATES: '<?= $package->DATES ?>',
@@ -688,7 +688,7 @@
             function sharingSellPrice(sharingIndex, tmode) {
                 // Mirrors the original page's "strike-through" price used to show savings.
                 if (tmode === 3) return sellPriceArr[sharingIndex] || 0;
-                return (wtPriceArr[sharingIndex] || wt2PriceArr[sharingIndex] || 0) + BOOKING_AMOUNT;
+                return (wtPriceArr[sharingIndex] || wt2PriceArr[sharingIndex] || 0) + pkg.BOOKING_AMOUNT;
             }
 
             function travelerCost(t) {
