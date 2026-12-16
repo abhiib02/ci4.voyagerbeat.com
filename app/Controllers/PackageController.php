@@ -809,6 +809,18 @@ class PackageController extends BaseController
         }
         return $this->response->setJSON($this->data['packages']);
     }
+    public function json_packages_livetotravel()
+    {
+        $this->data['packages'] = $this->PackageModel->getpackages_json_livetotravel();
+        if (!$this->data['packages']) {
+            return $this->response->setJSON([
+                'status' => 'error',
+                "message" => "No Package Found",
+            ]);
+        }
+        return $this->response->setJSON($this->data['packages']);
+    }
+
     public function packageDatesJSON(int $id)
     {
         $this->data['packageDates'] = $this->PackageModel->getPackageDatesByID($id);

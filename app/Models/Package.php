@@ -388,4 +388,14 @@ class Package extends Model
     {
         return $this->select('PACKAGE_NAME,SLUG,PACKAGE_DAYS')->like('TAGS', $tag)->where('HIDDEN', 0)->limit(6)->find();
     }
+
+
+    public function getpackages_json_livetotravel()
+    {
+        return $this
+            ->select("PACKAGE_NAME,PACKAGE_ID,STATE,COUNTRY,SLUG,PACKAGE_DAYS,PACKAGE_TYPE,UPCOMING,WEEKEND,BADGE,PACKAGE_THUMBNAIL,REQUEST_PRICE,PRICE_1,CUSTOM_TRIP,DATES")
+            ->where("HIDDEN", "0")
+            //->where("STATE !=", "International")
+            ->findAll();
+    }
 }

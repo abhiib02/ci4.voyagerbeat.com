@@ -105,7 +105,15 @@ $routes->group('api', static function ($routes) {
     $routes->get('packagesByLocationJSON/(:segment)', 'PackageController::packagesByLocationJSON/$1');
 });
 
+/*
+|--------------------------------------------------------------------------
+| Voyagersbeat.in API Routes
+|--------------------------------------------------------------------------
+*/
 
+$routes->group('voyagersbeat', static function ($routes) {
+    $routes->get('json_packages_livetotravel', 'PackageController::json_packages_livetotravel');
+});
 
 /*
 |--------------------------------------------------------------------------
