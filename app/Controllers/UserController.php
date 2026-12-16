@@ -156,7 +156,10 @@ class UserController extends BaseController
     {
         $UserModel = new User();
         $this->data['noindex'] = 1;
-        $token = $this->request->getVar('token');
+        $token = $this->request->getVar('token') ?? 0;
+        if (!$token) {
+            return $this->RedirectWithtoast('Invalid Token', 'danger', '/login');
+        }
         if (!$UserModel->isTokenExist($token)) {
             return $this->RedirectWithtoast('Invalid Link', 'danger', '/login');
         }
