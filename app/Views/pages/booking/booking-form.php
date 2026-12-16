@@ -894,6 +894,11 @@
                             'Accept': 'application/json'
                         }
                     });
+                    if (!res.ok) {
+                        runToast('Coupon expired or invalid', 'danger');
+                        return;
+                    }
+
                     const data = await res.json();
                     const codeData = Array.isArray(data) ? data[0] : data;
 
