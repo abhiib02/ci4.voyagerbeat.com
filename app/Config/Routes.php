@@ -107,16 +107,6 @@ $routes->group('api', static function ($routes) {
 
 /*
 |--------------------------------------------------------------------------
-| Voyagersbeat.in API Routes
-|--------------------------------------------------------------------------
-*/
-
-$routes->group('voyagersbeat', static function ($routes) {
-    $routes->get('json_packages_livetotravel', 'PackageController::json_packages_livetotravel');
-});
-
-/*
-|--------------------------------------------------------------------------
 | 5. PUBLIC: Booking & Payment (Razorpay)
 |--------------------------------------------------------------------------
 */

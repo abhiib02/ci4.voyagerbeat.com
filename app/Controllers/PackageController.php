@@ -677,7 +677,6 @@ class PackageController extends BaseController
         $this->session->setFlashdata('FlashMessage', ['message' => 'Package ID:' . $id . ' Deleted', 'status' => 'Danger']);
         return redirect()->to('/dashboard/packages-list');
     }
-    // public function import_package_process()
     // {
     //     helper(['dateFormat', 'itinerary']);
     //     $Imported_json = $this->request->getFile('imported_json');
@@ -801,19 +800,6 @@ class PackageController extends BaseController
     public function packagesByLocationJSON(string $location)
     {
         $this->data['packages'] = $this->PackageModel->getPackagesByField('PACKAGE_NAME,SLUG,PACKAGE_IMAGE', 'LOCATION', $location);
-        if (!$this->data['packages']) {
-            return $this->response->setJSON([
-                'status' => 'error',
-                "message" => "No Package Found",
-            ]);
-        }
-        return $this->response->setJSON($this->data['packages']);
-    }
-    public function json_packages_livetotravel()
-    {
-        header("Access-Control-Allow-Origin: https://voyagersbeat.in");
-        header('Content-Type: application/json; charset=utf-8');
-        $this->data['packages'] = $this->PackageModel->getpackages_json_livetotravel();
         if (!$this->data['packages']) {
             return $this->response->setJSON([
                 'status' => 'error',
