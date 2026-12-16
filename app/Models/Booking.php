@@ -294,7 +294,7 @@ class Booking extends Model
             ->where('agent', $agentID)->where('status', $status)->countAllResults();
     }
 
-    public function getBookingsByDepartureDates(string $date): array
+    public function getBookingsByDepartureDates(string $date, array $status): array
     {
         // Validate Y-m-d
         $d = \DateTime::createFromFormat('Y-m-d', $date);
@@ -314,6 +314,7 @@ class Booking extends Model
 
         return $this
             ->where("($departure) = " . $this->db->escape($date), null, false)
+            ->whereIn('status', $status)
             ->where('customer_access', 0)
             ->findAll();
     }

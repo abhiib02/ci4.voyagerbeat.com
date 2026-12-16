@@ -170,7 +170,8 @@ class DashboardController extends BaseController
                 $this->data['Bookings'] = $this->BookingModel->getAllBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
                 break;
             case 'departures':
-                $this->data['Departures'] = $this->BookingModel->getBookingsByDepartureDates($this->data['todaydate']);
+                $statuses = ['Pending', 'Complete', 'Complete_no_points'];
+                $this->data['Departures'] = $this->BookingModel->getBookingsByDepartureDates($this->data['todaydate'], $statuses);
                 break;
 
             case 'points-giveaway':
