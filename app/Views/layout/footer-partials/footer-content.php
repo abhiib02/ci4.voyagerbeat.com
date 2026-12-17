@@ -7,10 +7,8 @@
             <div class="row">
                 <div class="col-lg-3 ">
                     <p class="text-theme fs-4 m-0">Address</p>
-                    <p class="text-theme fs-5 m-0">Head Office</p>
-                    <address>2nd Floor, C 2/13, Phase 2, Ashok Vihar, Delhi, 110052 </address>
-                    <p class="text-theme fs-5 m-0">Branch Office</p>
-                    <address>H7, 210 2nd Floor, Aggrawal Plaza Netaji Subhash Place, Delhi 110033</address>
+                    <p class="text-theme fs-5 m-0">Office Address</p>
+                    <address>424 Vats Market, Shiva Market, Pitampura, Delhi-34</address>
                     <p class="text-theme fs-5 m-0">GST Number</p>
                     <a href="https://services.gst.gov.in/services/searchtp" class="text-light text-decoration-none">07ETSPS0639L1ZU</a>
                 </div>
