@@ -53,29 +53,23 @@
                 </div>
             </div>
             <div class="tab-pane fade show active" id="nav-otp-login" role="tabpanel" aria-labelledby="nav-otp-login" tabindex="0">
-                <form method="post" id="login-form">
+                <form method="post" action="/otp-login" id="otp-login-form">
+                    <div class="d-flex gap-2">
 
-                    <div class="input-group mb-3">
-                        <select class="form-select custom-select" aria-label="Default select example">
-                            <button>
-                                <selectedcontent></selectedcontent>
-                            </button>
-                            <option value="91"><img src="/assets/flags/in.svg" width="20px">India</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                        </select>
-
-                        <input
-                            type="text"
-                            class="form-control"
-                            inputmode="numeric"
-                            pattern="\d{10}"
-                            maxlength="10"
-                            placeholder="Whatsapp Number"
-                            name="mobile"
-                            oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                            required />
-                        <button class="btn btn-outline-whatsapp" type="button" id="button-addon2"><i class='bx bxl-whatsapp'></i> Send OTP</button>
+                        <div class="input-group mb-3">
+                            <span class="input-group-text" id="basic-addon1"><img src="/assets/flags/in.svg" width="20px">&nbsp;+91</span>
+                            <input
+                                type="text"
+                                class="form-control"
+                                inputmode="numeric"
+                                pattern="\d{10}"
+                                maxlength="10"
+                                placeholder="Whatsapp Number"
+                                name="mobile"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                required />
+                            <button class="btn btn-outline-whatsapp" type="submit" id="button-addon2"><i class='bx bxl-whatsapp'></i> Send OTP</button>
+                        </div>
                     </div>
                 </form>
             </div>

@@ -139,14 +139,13 @@ class UserController extends BaseController
         $email = $this->request->getPost("email");
         $userExist = $this->UserModel->isUserExist($email);
         if (!$userExist) {
-            return $this->RedirectWithtoast('User Does not Exist', 'danger', '/dashboard/forgot_password_form');
+            return $this->RedirectWithtoast('User Does not Exist', 'danger', '/forgot_password_form');
         }
         $generatedToken = $this->generateMD5Token($email);
         $this->UserModel->insertPasswordResetTokenToEmail($email, $generatedToken);
         $this->sendResetPasswordEmail($email, $generatedToken);
         return $this->RedirectWithtoast('Reset Password Link Sent to Mail', 'info', '/login');
     }
-
     public function sendResetPasswordEmail(string $email, string $generatedToken)
     {
         $emailService = service('emailService');

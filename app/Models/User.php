@@ -151,6 +151,22 @@ class User extends Model
             ->where('user_email', $email)
             ->first();
     }
+    public function isUserExistByMobile(string $mobile): bool
+    {
+        return $this->where('user_contact', $mobile)->countAllResults() > 0;
+    }
+    public function getUserByMobile(string $mobile): ?object
+    {
+        return $this->select()
+            ->where('user_contact', $mobile)
+            ->first();
+    }
+    public function getUserByOTP(string $otp): ?object
+    {
+        return $this->select()
+            ->where('login_otp', $otp)
+            ->first();
+    }
 
     public function getUserColumnByID(array $columns, int $id)
     {

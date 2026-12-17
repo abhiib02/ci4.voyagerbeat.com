@@ -34,6 +34,14 @@ $routes->get('cancellation-policy', 'MainController::cancellationPolicy');
 $routes->get('login', 'LoginController::index');
 // $routes->post('login', 'LoginController::googleloginValidation');
 $routes->post('login-validation', 'LoginController::loginValidation');
+
+// Whatsapp OTP Login
+$routes->post('otp-login', 'LoginController::otpsendingProcess');
+$routes->get('otp-login-form', 'LoginController::OTPInputForm');
+$routes->post('otp-login-validation', 'LoginController::otploginValidation');
+
+
+
 $routes->get('logout', 'LoginController::logout');
 
 // Signup

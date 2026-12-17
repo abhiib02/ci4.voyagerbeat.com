@@ -5,6 +5,7 @@ namespace Config;
 use CodeIgniter\Config\BaseService;
 use App\Libraries\EmailService;
 use App\Libraries\GoogleService;
+use App\Libraries\WhatsappService;
 
 /**
  * Services Configuration file.
@@ -46,5 +47,13 @@ class Services extends BaseService
         }
 
         return new GoogleService();
+    }
+    public static function WhatsappService($getShared = true)
+    {
+        if ($getShared) {
+            return static::getSharedInstance('whatsappService');
+        }
+
+        return new WhatsappService();
     }
 }
