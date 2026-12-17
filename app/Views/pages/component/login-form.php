@@ -7,6 +7,16 @@
         </div>
 
 
+        <nav>
+            <div class="nav nav-pills flex-column flex-sm-row" id="nav-tab" role="tablist">
+                <button class="flex-sm-fill text-sm-center nav-link active" id="nav-home-tab" data-bs-toggle="tab" data-bs-target="#nav-home" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Home</button>
+
+            </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active" id="nav-home" role="tabpanel" aria-labelledby="nav-home-tab" tabindex="0">...</div>
+        </div>
+
         <form action="/login-validation" method="post" id="login-form"
             data-loader
             data-loader-title="Logging into Account"
@@ -49,7 +59,6 @@
             </div>
             <div>
                 <button type="submit" class="btn btn-success btn-sm" form="login-form">Sign In</button>
-
             </div>
         </div>
         <div class="text-center mt-3">
