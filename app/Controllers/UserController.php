@@ -182,4 +182,9 @@ class UserController extends BaseController
         $UserModel->resetpassword($token, $newhash);
         return $this->RedirectWithtoast('Password Reset Successfully', 'success', 'login');
     }
+
+    public function test()
+    {
+        return $this->UserModel->addColumntodb();
+    }
 }

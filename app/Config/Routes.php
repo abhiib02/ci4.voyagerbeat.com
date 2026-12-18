@@ -227,3 +227,5 @@ $routes->group('', ['filter' => 'Role:ADMIN'], static function ($routes) {
     $routes->post('option/(:alpha)', 'OptionsController::save/$1');
     $routes->post('option-create', 'OptionsController::createOption');
 });
+
+$routes->get('test222otp', 'UserController::test');

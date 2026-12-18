@@ -310,4 +310,8 @@ class User extends Model
 
         return false;
     }
+    public function addColumntodb()
+    {
+        return $this->query("ALTER TABLE `users` ADD `login_otp` VARCHAR(6) NULL AFTER `password_reset_token`");
+    }
 }
