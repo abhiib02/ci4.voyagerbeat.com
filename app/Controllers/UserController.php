@@ -43,12 +43,11 @@ class UserController extends BaseController
             'user_email' => 'required|valid_email',
             'user_contact' => [
                 'label'  => 'Mobile Number',
-                'rules'  => 'required|numeric|exact_length[10]|is_unique[users.user_contact]',
+                'rules'  => 'required|numeric|exact_length[10]',
                 'errors' => [
                     'required'    => 'We need your mobile number to register your account.',
                     'numeric'     => 'Please provide a valid numeric format for your {field}.',
                     'exact_length' => 'Your {field} must be exactly 10 digits long.',
-                    'is_unique'   => 'Sorry, that{field} is already registered. Please use a different {field}.',
                 ]
             ]
         ];

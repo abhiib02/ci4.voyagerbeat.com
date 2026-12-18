@@ -390,7 +390,26 @@
                     </ul>
                 </div>
             </li>
+            <li class="list-group-item">
+                <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#imp-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
+                    <span class="fs-5">⚠️ Important Links</span>
+                    <span><i class='bx bxs-chevron-down'></i></span>
+                </button>
+                <div id="imp-nav-mobile" class="accordion-collapse collapse  p-2" data-bs-parent="#listgroupaccordion">
+                    <ul class="list-group">
+                        <a class="list-group-item list-group-item-action" href="/privacy-policy">
+                            Privacy Policy
+                        </a>
+                        <a class="list-group-item list-group-item-action" href="/term-conditions">
+                            Terms & Conditions
+                        </a>
 
+                        <a class="list-group-item list-group-item-action" href="/cancellation-policy">
+                            Cancellation Policy
+                        </a>
+                    </ul>
+                </div>
+            </li>
             <li class="list-group-item">
                 <button class="nav-link icon-link collapsed d-flex justify-content-between w-100" type="button" data-bs-toggle="collapse" data-bs-target="#Socials-nav-mobile" aria-expanded="false" aria-controls="weekend-getaway" data-bs-parent="#listgroupaccordion">
                     <span class="fs-5">🔔 Social</span>

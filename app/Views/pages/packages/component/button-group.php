@@ -15,7 +15,7 @@
                 <?php if (!$package->REQUEST_PRICE): ?>
                     <div class="btn-group w-100" role="group" aria-label="Basic example">
                         <a href="/book/<?= $package->PACKAGE_ID ?>" type="button" class="btn btn-lg btn-theme btn-success ">Book Now <i class='bx bx-right-arrow-alt'></i></a>
-                        <button aria-label="Check Prices" type="button" class="btn btn-lg btn-theme btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
+                        <button aria-label="Check Prices" type="button" class="btn btn-lg btn-theme btn-info pulsate-bck" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
                     </div>
                 <?php else: ?>
                     <a aria-label="open whatsapp" href="https://wa.me/91<?= $defaultContact ?>?text=Hey! Voyagers Beat I am interested in your trip id <?= $package->PACKAGE_ID; ?> | https://voyagersbeat.com/package/<?= $package->SLUG; ?>" type=" button" class="btn btn-lg btn-theme btn-success w-100" style="width:250px;">Book Now on WhatsApp<i class='bx bx-right-arrow-alt'></i></a>
@@ -26,7 +26,7 @@
                         Book Now <i class='bx bx-right-arrow-alt'></i>
                     </button>
                     <?php if (!$package->REQUEST_PRICE): ?>
-                        <button aria-label="Check Prices" type="button" class="btn btn-lg btn-theme btn-outline-success" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
+                        <button aria-label="Check Prices" type="button" class="btn btn-lg btn-theme btn-info pulsate-bck" data-bs-toggle="modal" data-bs-target="#Checkprices">Check Prices</button>
                     <?php endif; ?>
                 </div>
 
