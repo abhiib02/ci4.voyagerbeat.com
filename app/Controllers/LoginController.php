@@ -102,6 +102,52 @@ class LoginController extends BaseController
         }
         return $this->RedirectToDashboard($LoggedInData);
     }
+
+    /*
+///////////// /    Email OTP   ////////////////
+*/
+    public function emailotpsendingProcess()
+    {
+        // 1. Validate input FIRST
+        $rules = [
+            'email' => [
+                'label'  => 'Email',
+                'rules'  => 'required|valid_email',
+            ]
+        ];
+        if (!$this->validate($rules)) {
+            $this->session->setFlashdata('FlashMessage', [
+                'message' => 'Invalid Email',
+                'status'  => 'warning'
+            ]);
+            return redirect()->to('/login')->withInput();
+        }
+        $email = $this->request->getPost('email');
+        $OTP = $this->setEmailOTP($email);
+        if (!$OTP) {
+            return $this->RedirectWithtoast('User Does not Exist', 'danger', '/login');
+        }
+        $otpSent = $this->sendOTPtoEmail($email, $OTP);
+        if (!$otpSent) {
+            return $this->RedirectWithtoast('Some Error Occured Try Email Login', 'danger', '/login');
+        }
+        return $this->RedirectWithtoast('OTP Sent to Email', 'success', '/otp-login-form');
+    }
+    public function sendOTPtoEmail(string $email, string $otp): bool
+    {
+        $EmailService = service('EmailService');
+        return $EmailService->sendOTPtoEmail($email, $otp);
+    }
+    public function setEmailOTP(string $email)
+    {
+        $user = $this->UserModel->getUser($email);
+        if (!$user) {
+            return 0;
+        }
+        $OTP = $this->generateOTP();
+        $this->UserModel->updateUserProfile($user->user_id, ['login_otp' => $OTP]);
+        return $OTP;
+    }
     /*
 ///////////// /     OTP   ////////////////
 */

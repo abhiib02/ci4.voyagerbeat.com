@@ -115,4 +115,33 @@ class EmailService
             return 0;
         }
     }
+
+    public function sendOTPtoEmail(string $email, string $OTP)
+    {
+        $session = Services::session();
+        $to = $email;
+        $from = env('no_reply_email');
+        $subject = "$OTP | Login OTP Voyagersbeat";
+
+
+
+        $message = $OTP;
+
+        $email = Services::email();
+        $email->setTo($to);
+
+        $email->setFrom($from, env('app.name'));
+
+        $email->setSubject($subject);
+        $email->setMessage($message);
+        if ($email->send()) {
+            $session->setFlashdata('FlashMessage', ['message' => 'OTP sent to Email', 'status' => 'Success']);
+            return 1;
+        } else {
+            // $data = $email->printDebugger(['headers']);
+            // print_r($data);
+            $session->setFlashdata('FlashMessage', ['message' => 'Some Error Occured', 'status' => 'Danger']);
+            return 0;
+        }
+    }
 }

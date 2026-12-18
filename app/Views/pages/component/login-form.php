@@ -10,7 +10,10 @@
         <nav>
             <div class="nav nav-pills flex-column flex-sm-row mb-2" id="nav-tab" role="tablist">
                 <button class="flex-sm-fill text-sm-center nav-link" id="nav-email-tab" data-bs-toggle="tab" data-bs-target="#nav-email-login" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Email Login</button>
-                <button class="flex-sm-fill text-sm-center nav-link active" id="nav-otp-tab" data-bs-toggle="tab" data-bs-target="#nav-otp-login" type="button" role="tab" aria-controls="nav-home" aria-selected="true">OTP Login</button>
+                <button class="flex-sm-fill text-sm-center nav-link active" id="nav-emailotp-tab" data-bs-toggle="tab" data-bs-target="#nav-emailotp-login" type="button" role="tab" aria-controls="nav-home" aria-selected="true">Email OTP Login</button>
+                <?php if (0): ?>
+                    <button class="flex-sm-fill text-sm-center nav-link " id="nav-otp-tab" data-bs-toggle="tab" data-bs-target="#nav-otp-login" type="button" role="tab" aria-controls="nav-home" aria-selected="true">OTP Login</button>
+                <?php endif; ?>
             </div>
         </nav>
         <div class="tab-content" id="nav-tabContent">
@@ -52,27 +55,44 @@
                     </div>
                 </div>
             </div>
-            <div class="tab-pane fade show active" id="nav-otp-login" role="tabpanel" aria-labelledby="nav-otp-login" tabindex="0">
-                <form method="post" action="/otp-login" id="otp-login-form">
+            <div class="tab-pane fade show active" id="nav-emailotp-login" role="tabpanel" aria-labelledby="nav-email-login" tabindex="0">
+                <form method="post" action="/email-otp-login" id="emailotp-login-form">
                     <div class="d-flex gap-2">
-
                         <div class="input-group mb-3">
-                            <span class="input-group-text" id="basic-addon1"><img src="/assets/flags/in.svg" width="20px">&nbsp;+91</span>
+
                             <input
-                                type="text"
+                                type="email"
                                 class="form-control"
-                                inputmode="numeric"
-                                pattern="\d{10}"
-                                maxlength="10"
-                                placeholder="Whatsapp Number"
-                                name="mobile"
-                                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                placeholder="Email"
+                                name="email"
                                 required />
-                            <button class="btn btn-outline-whatsapp" type="submit" id="button-addon2"><i class='bx bxl-whatsapp'></i> Send OTP</button>
+                            <button class="btn btn-outline-whatsapp" type="submit" id="button-addon2"><i class='bx bx-envelope'></i> Send OTP</button>
                         </div>
                     </div>
                 </form>
             </div>
+            <?php if (0): ?>
+                <div class="tab-pane fade" id="nav-otp-login" role="tabpanel" aria-labelledby="nav-otp-login" tabindex="0">
+                    <form method="post" action="/otp-login" id="otp-login-form">
+                        <div class="d-flex gap-2">
+                            <div class="input-group mb-3">
+                                <span class="input-group-text" id="basic-addon1"><img src="/assets/flags/in.svg" width="20px">&nbsp;+91</span>
+                                <input
+                                    type="text"
+                                    class="form-control"
+                                    inputmode="numeric"
+                                    pattern="\d{10}"
+                                    maxlength="10"
+                                    placeholder="Whatsapp Number"
+                                    name="mobile"
+                                    oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                    required />
+                                <button class="btn btn-outline-whatsapp" type="submit" id="button-addon2"><i class='bx bxl-whatsapp'></i> Send OTP</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            <?php endif; ?>
         </div>
 
 

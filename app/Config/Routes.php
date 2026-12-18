@@ -35,6 +35,8 @@ $routes->get('login', 'LoginController::index');
 // $routes->post('login', 'LoginController::googleloginValidation');
 $routes->post('login-validation', 'LoginController::loginValidation');
 
+// Email OTP Login
+$routes->post('email-otp-login', 'LoginController::emailotpsendingProcess');
 // Whatsapp OTP Login
 $routes->post('otp-login', 'LoginController::otpsendingProcess');
 $routes->get('otp-login-form', 'LoginController::OTPInputForm');
