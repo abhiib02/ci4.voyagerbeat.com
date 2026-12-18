@@ -40,7 +40,7 @@ class UserController extends BaseController
     {
         $rules = [
             'user_name' => 'required',
-            'user_email' => 'required|valid_email',
+            'user_email' => 'required|valid_email|is_unique[users.user_email]',
             'user_contact' => [
                 'label'  => 'Mobile Number',
                 'rules'  => 'required|numeric|exact_length[10]',
