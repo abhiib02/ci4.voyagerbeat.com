@@ -52,6 +52,11 @@ class CreateUsersTable extends Migration
                 'constraint' => 255,
                 'null'       => true,
             ],
+            'login_otp' => [
+                'type'       => 'VARCHAR',
+                'constraint' => 6,
+                'null'       => true,
+            ],
             'status' => [
                 'type'       => 'VARCHAR',
                 'constraint' => 20,
