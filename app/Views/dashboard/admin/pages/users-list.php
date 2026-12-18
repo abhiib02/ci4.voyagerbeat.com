@@ -28,6 +28,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
         <div class="tab-content" id="myTabContent">
             <div class="tab-pane fade show active" id="Customers-tab-pane" role="tabpanel" tabindex="0">
                 <section id="Customer-list">
+
                     <table class="table sortable table-hover" id="datatable">
                         <thead class="table-light">
                             <tr>
@@ -118,6 +119,12 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                             <?php } ?>
                         </tbody>
                     </table>
+                    <!-- Pagination Links -->
+                    <?php if (!empty($pager)): ?>
+                        <div class="pagination">
+                            <?= $pager->links() ?>
+                        </div>
+                    <?php endif; ?>
                     <script>
                         function deleteCustomer() {
 
@@ -128,7 +135,9 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                             return;
                         }
                     </script>
+
                 </section>
+
             </div>
             <div class="tab-pane fade" id="Employees-tab-pane" role="tabpanel" tabindex="0">
                 <section id="Employee-list">

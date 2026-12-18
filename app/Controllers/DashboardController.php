@@ -146,7 +146,7 @@ class DashboardController extends BaseController
 
                 $customer_id = $this->request->getGet('customerID');
                 $this->data['Customers'] = ($customer_id !== null) ?  $this->UserModel->getCustomerwithPoints($customer_id) : $this->UserModel->getAllCustomerswithPoints();
-
+                $this->data['pager'] = $this->UserModel->pager;
                 break;
             case 'all-bookings':
 

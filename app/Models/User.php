@@ -70,7 +70,7 @@ class User extends Model
         return $this->where('role', $role)->findAll();
     }
 
-    public function getAllCustomerswithPoints(): array
+    public function getAllCustomerswithPoints(int $perPage = 15, string $group = 'default'): array
     {
         return $this->select('users.*,user_points.points_balance as POINTS,COUNT(bookings_table.user_id) AS BOOKING_COUNT')
             ->join('user_points', 'user_points.user_id = users.user_id', 'left')
@@ -78,7 +78,7 @@ class User extends Model
             ->where('users.role', 0)
             ->groupBy('users.user_id, user_points.points_balance')
             ->orderBy('users.user_id', 'DESC')
-            ->findAll();
+            ->paginate($perPage, $group);
     }
     public function getAllCustomerswith_Points_lastbooking_package(string $package = '', string $date = '', string $notrips = ''): array
     {

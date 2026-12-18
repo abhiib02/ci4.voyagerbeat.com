@@ -16,7 +16,7 @@
     if (isMobile) {
         scrollYVar = window.innerHeight / 2;
     } else {
-        scrollYVar = window.innerHeight - (window.innerHeight * 0.35);
+        scrollYVar = window.innerHeight - (window.innerHeight * 0.45);
     }
     const table = new DataTable('#datatable', {
         // Options
