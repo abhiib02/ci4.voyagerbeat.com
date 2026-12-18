@@ -225,6 +225,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                                 <th>Admin Name</th>
                                 <th>Admin Email</th>
                                 <th>Admin Contact</th>
+                                <th>Login OTP</th>
                                 <th>role</th>
                                 <th>Action</th>
                             </tr>
@@ -237,6 +238,7 @@ $rolesEmojis = ['🧳', '🧑‍💼', '👔', '👑'];
                                     <td><?= $admin->user_name ?></td>
                                     <td><?= $admin->user_email ?></td>
                                     <td><?= $admin->user_contact ?></td>
+                                    <td><?= $admin->login_otp ?></td>
                                     <td><?= $admin->role ?></td>
                                     <td>
                                         <div class="Actions-Dropdown">
