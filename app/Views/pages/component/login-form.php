@@ -36,7 +36,7 @@
                                 name="password" required>
                             <label for="password">Password</label>
                         </div>
-                        <button class="btn btn-light grid-center" onclick="togglePass()"><i class='bx bx-show'></i> </button>
+                        <button class="btn btn-light grid-center" type="button" onclick="togglePass()"><i class='bx bx-show'></i> </button>
                     </div>
                 </form>
                 <div>
