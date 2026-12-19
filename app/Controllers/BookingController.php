@@ -360,6 +360,13 @@ class BookingController extends BaseController
 
         return $this->RedirectWithtoast('Booking Confirmed', 'Success', '/thanks?order_id=' . $orderId);
     }
+
+    public function sendDatatoGoogleSheetExplicit(string $orderId)
+    {
+        $bookingData = $this->BookingModel->getBookingByOrderId($orderId);
+        $this->sendDatatoGoogleSheet((array) $bookingData);
+        print_r('Resent in Google Sheet');
+    }
     public function createUserAccountifNotExist(string $email, string $name, string $contact)
     {
         $user = $this->UserModel->getUser($email);

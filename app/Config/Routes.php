@@ -125,6 +125,8 @@ $routes->get('book/(:num)', 'BookingController::Book/$1');
 $routes->get('booking-confirmation-form/(:any)', 'BookingController::BookingConfirmationForm/$1');
 $routes->post('booking-confirmation-process', 'BookingController::BookingConfirmationProcess');
 
+$routes->get('resend-to-sheet/(:any)', 'BookingController:sendDatatoGoogleSheetExplicit/$1');
+
 // Payment
 $routes->post('booking-payment', 'RazorpayController::booking_pay');
 $routes->post('verify-payment', 'RazorpayController::verify');
