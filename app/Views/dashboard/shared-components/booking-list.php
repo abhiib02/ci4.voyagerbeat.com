@@ -169,6 +169,7 @@
                                     <?php if (auth('Admin')): ?>
                                         <li><a class="dropdown-item" href="/edit-booking/<?= $booking->ID ?>"> <i class='bx bx-edit-alt'></i> Edit Booking</a></li>
                                         <li><a class="dropdown-item" onclick="openModel('updatePoints-<?= $booking->user_id ?>')"> <i class='bx bx-plus-circle'></i> Update Points</a></li>
+                                        <li><a class="dropdown-item" onclick="resendToSheet('<?= $booking->order_id ?>')"><img width="15px" src="https://ssl.gstatic.com/docs/spreadsheets/spreadsheets-2026-v3.ico" alt=""> Resend to Google Sheet</a></li>
                                     <?php endif; ?>
                                     <?php if (auth('Admin', 'Employee')): ?>
                                         <?php if ($booking->customer_access): ?>
@@ -517,5 +518,31 @@
         });
 
         this.event.target.classList.add('status-' + this.event.target.value.toLowerCase());
+    }
+</script>
+<script>
+    async function resendToSheet(order_id) {
+        if (confirm('Do You Really Want to Resend it To Google Sheet? ')) {
+            try {
+                // GET is the default method for fetch()
+                const response = await fetch(`/resend-to-sheet/${order_id}`);
+
+                // Check if the HTTP status is in the 200–299 range
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                // Parse the response body as JSON
+                const data = await response.json();
+                runToast('Details Sent to Google Sheet', 'success');
+                return data;
+            } catch (error) {
+                console.error("Failed to fetch JSON:", error);
+                runToast('Failed to fetch JSON', 'Warning');
+            }
+        } else {
+            return 0;
+            runToast('Some Error Occured', 'Danger');
+        }
     }
 </script>

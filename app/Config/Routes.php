@@ -125,7 +125,7 @@ $routes->get('book/(:num)', 'BookingController::Book/$1');
 $routes->get('booking-confirmation-form/(:any)', 'BookingController::BookingConfirmationForm/$1');
 $routes->post('booking-confirmation-process', 'BookingController::BookingConfirmationProcess');
 
-$routes->get('resend-to-sheet/(:any)', 'BookingController::sendDatatoGoogleSheetExplicit/$1');
+
 
 // Payment
 $routes->post('booking-payment', 'RazorpayController::booking_pay');
@@ -234,6 +234,7 @@ $routes->group('', ['filter' => 'Role:ADMIN'], static function ($routes) {
     // ---- Bookings ----
     $routes->get('edit-booking/(:num)', 'BookingController::edit_booking_form/$1');
     $routes->post('editBookingProcess', 'BookingController::update_booking_process');
+    $routes->get('resend-to-sheet/(:any)', 'BookingController::sendDatatoGoogleSheetExplicit/$1');
 
     // ---- Options ----
     $routes->post('option/(:alpha)', 'OptionsController::save/$1');

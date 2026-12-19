@@ -364,8 +364,17 @@ class BookingController extends BaseController
     public function sendDatatoGoogleSheetExplicit(string $orderId)
     {
         $bookingData = $this->BookingModel->getBookingByOrderId($orderId);
-        $this->sendDatatoGoogleSheet((array) $bookingData);
-        print_r('Resent in Google Sheet');
+        $sentStatus = $this->sendDatatoGoogleSheet((array) $bookingData);
+        if (!$sentStatus) {
+            return $this->response->setJSON([
+                'status' => 0,
+                'message'      => 'Some Error Occured',
+            ]);
+        }
+        return $this->response->setJSON([
+            'status' => 1,
+            'message'      => 'Resent in Google Sheet',
+        ]);
     }
     public function createUserAccountifNotExist(string $email, string $name, string $contact)
     {

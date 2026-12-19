@@ -52,6 +52,7 @@ class GoogleService
 
         if ($result === false) {
             log_message('error', 'cURL error: ' . curl_error($ch));
+            return $result;
         }
 
         $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
