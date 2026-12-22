@@ -220,8 +220,8 @@ class RazorpayController extends BaseController
         $BookingData['points_used'] = $this->request->getPost('points_used');
         $BookingData['paymode'] = $this->request->getPost('paymode');
 
-        $BookingData['date'] = explode('#', $this->request->getPost('date'))[0] ?? $this->request->getPost('date');
-        $BookingData['dateSurcharge'] = explode('#', $this->request->getPost('date'))[1] ?? 0;
+        $BookingData['date'] = explode('|', $this->request->getPost('date'))[0] ?? $this->request->getPost('date');
+        $BookingData['dateSurcharge'] = explode('|', $this->request->getPost('date'))[1] ?? 0;
         $BookingData['travelmode'] = $this->request->getPost('travelmode');
         $travelmodeInt = substr($this->request->getPost('travelmode'), 0, 1);
 
@@ -320,6 +320,7 @@ class RazorpayController extends BaseController
             'currency'        => 'INR',
             'payment_capture' => 1 // auto capture
         ));
+
 
         $amount = $razorpayOrder['amount'];
         $razorpayOrderId = $razorpayOrder['id'];
