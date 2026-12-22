@@ -403,7 +403,7 @@ class RazorpayController extends BaseController
         // 4. Only reached when the signature is valid
         $this->BookingModel->updatePaymentStatusbyOrderID($orderId, 'Payment Recieved');
 
-
+        $this->sendBookingConfirmationFormLink($orderId);
         return $this->sendBookingConfirmationForm($orderId, true);
     }
 
@@ -479,5 +479,10 @@ class RazorpayController extends BaseController
     public function sendBookingConfirmationForm(string $order_id, bool $prefill = true)
     {
         return redirect()->to('/booking-confirmation-form/' . $order_id . '?prefill=' . $prefill);
+    }
+    public function sendBookingConfirmationFormLink(string $order_id)
+    {
+        $emailService = service('emailService');
+        return $emailService->sendBookingConfirmationFormLink($order_id);
     }
 }

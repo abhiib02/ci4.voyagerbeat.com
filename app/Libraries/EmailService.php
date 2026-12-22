@@ -34,6 +34,43 @@ class EmailService
             return 0;
         }
     }
+    public function sendBookingConfirmationFormLink(string $order_id)
+    {
+        $email = Services::email();
+        $session = Services::session();
+        $BookingModel = new Booking();
+        $CouponModel = new Coupon();
+        $Bookingdata = $BookingModel->getBookingByOrderId($order_id);
+
+        //Adding Additional Data & Computed Data 
+
+
+        $Bookingdata->bookingConfirmationFormURL = env('app.baseURL') . 'booking-confirmation-form/' . $order_id . '?prefill=1';
+
+
+        $messageHtml = view('emails/booking_confirmation_link_email', ['data' => $Bookingdata]);
+
+        //$cc = env('cc_email');
+
+        $from = env('contact_form_sender_email');
+        $subject = 'Booking Confirmation Form Link | Please Fill Up this Form to get Your Booking Confirmed';
+        $emailList = [
+            $Bookingdata->email,
+        ];
+        $email->setTo($emailList);
+        //$email->setCC($cc);
+        $email->setFrom($from, env('app.name'));
+        $email->setSubject($subject);
+        $email->setMessage($messageHtml);
+
+        if ($email->send()) {
+            return 1;
+        } else {
+            $data = $email->printDebugger(['headers']);
+            print_r($data);
+            return 0;
+        }
+    }
     public function sendBookingConfirmationEmail(string $order_id)
     {
         $email = Services::email();
