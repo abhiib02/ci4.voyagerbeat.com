@@ -9,7 +9,12 @@ class GoogleService
     public function sendDatatoGoogleSheet(array $data)
     {
         $UserModel = new User();
-        $agentData = $UserModel->getUserByID($data['agent']);
+        if ($data['agent'] != 0) {
+            $agentData = $UserModel->getUserByID($data['agent'])->user_name;
+        } else {
+            $agentData = 'Online';
+        }
+
         $pax = json_decode($data['pax_details'], true) ?? [];
 
         // 1st: sharing type without the word "Sharing"
@@ -33,7 +38,7 @@ class GoogleService
         $data['boarding_city'] = $boarding_city;
         $data['adhaar'] = $adhaar;
         $data['drop_city'] = $drop_city;
-        $data['agent'] = $agentData->user_name;
+        $data['agent'] = $agentData;
 
         $url = 'https://script.google.com/macros/s/AKfycbzXTUEiyB8-R9ag3XYzo7h7bowyHM3KbhaYlIWcyq6Fh8aYD2uMt1swz4CDbaMM3lA_ZA/exec';
 
