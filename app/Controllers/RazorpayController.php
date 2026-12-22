@@ -401,7 +401,8 @@ class RazorpayController extends BaseController
         }
 
         // 4. Only reached when the signature is valid
-        $this->BookingModel->updateStatus($orderId, 'Complete');
+        $this->BookingModel->updatePaymentStatusbyOrderID($orderId, 'Payment Recieved');
+
 
         return $this->sendBookingConfirmationForm($orderId, true);
     }
@@ -436,6 +437,7 @@ class RazorpayController extends BaseController
         $data['contact_alt'] = (int)$BookingData['contact_alt'];
         $data['heard'] = (string)$BookingData['heard'];
         $data['amount'] = (int)$BookingData['AmountPayable'];
+        $data['payment_status'] = 'No Payment Recieved';
         $data['status'] = 'Pending';
         $data['pay_screenshot'] = (string)$BookingData['pay_screenshot'];
         $data['total_package_cost'] = (int)$BookingData['GrandTotal'];

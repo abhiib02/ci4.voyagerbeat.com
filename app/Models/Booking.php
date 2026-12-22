@@ -40,6 +40,7 @@ class Booking extends Model
         'contact_alt',
         'heard',
         'amount',
+        'payment_status',
         'status',
         'pay_screenshot',
         'adhaar_number',
@@ -83,6 +84,7 @@ class Booking extends Model
         'contact_alt'        => 'required|integer',
         'heard'              => 'required',
         'amount'             => 'required|integer',
+        'payment_status'     => 'required',
         'status'             => 'required',
         'pay_screenshot'     => 'required',
         'total_package_cost' => 'required|integer',
@@ -133,7 +135,15 @@ class Booking extends Model
     }
     public function updateStatus(string $orderId, string $status): bool
     {
-        return $this->set('status', $status)->where('order_id', $orderId)->update();
+        return $this->set('status', $status)->where('ID', $orderId)->update();
+    }
+    public function updatePaymentStatus(string $id, string $status): bool
+    {
+        return $this->set('payment_status', $status)->where('ID', $id)->update();
+    }
+    public function updatePaymentStatusbyOrderID(string $order_id, string $payment_status): bool
+    {
+        return $this->set('payment_status', $payment_status)->where('order_id', $order_id)->update();
     }
     public function getAllBookings()
     {

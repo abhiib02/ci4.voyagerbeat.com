@@ -23,6 +23,7 @@
                 <th>Amount Paid</th>
                 <th>Total Cost</th>
                 <th>Remaining</th>
+                <th>Payment Status</th>
                 <th>Trip Status</th>
                 <th>Note</th>
                 <th>Customer Filled Form</th>
@@ -107,6 +108,7 @@
                             <?php endif; ?>
                         <?php endif; ?>
                     </td>
+                    <td><?= $booking->payment_status ?></td>
                     <td>
 
                         <?php if (auth('Admin', 'Manager')): ?>
