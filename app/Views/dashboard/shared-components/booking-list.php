@@ -5,9 +5,15 @@
  * @var array $Bookings
  */
 ?>
-<div class="d-flex justify-content-between">
+
+<div class="d-flex justify-content-start gap-2">
     <div>
         <?= view('dashboard/shared-components/custom-from-to-date-selector') ?>
+    </div>
+    <div style="align-content: center;">
+        <?php if (auth('Admin', 'Manager')): ?>
+            <a href="?deleted=1" class="fw-bold btn btn-sm btn-secondary">Show Deleted Bookings</a>
+        <?php endif; ?>
     </div>
 </div>
 <div class="border rounded">
@@ -172,7 +178,6 @@
                                         <li><a class="dropdown-item" href="/edit-booking/<?= $booking->ID ?>"> <i class='bx bx-edit-alt'></i> Edit Booking</a></li>
                                         <li><a class="dropdown-item" onclick="openModel('updatePoints-<?= $booking->user_id ?>')"> <i class='bx bx-plus-circle'></i> Update Points</a></li>
                                         <li><a class="dropdown-item" onclick="resendToSheet('<?= $booking->order_id ?>')"><img width="15px" src="https://ssl.gstatic.com/docs/spreadsheets/spreadsheets-2026-v3.ico" alt=""> Resend to Google Sheet</a></li>
-
                                     <?php endif; ?>
                                     <?php if (auth('Admin', 'Employee')): ?>
                                         <?php if ($booking->customer_access): ?>

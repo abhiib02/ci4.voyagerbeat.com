@@ -115,8 +115,9 @@ class Booking extends Model
     }
     public function getBookingById(string $ID)
     {
-        return $this->where('ID', $ID)->first();
+        return $this->withDeleted()->where('ID', $ID)->first();
     }
+
     public function getBookingByOrderId(string $orderId)
     {
         return $this->where('order_id', $orderId)->first();
@@ -159,6 +160,18 @@ class Booking extends Model
             ->where('bookings_table.created_at <=', $rangeTimeStamp['endDate'])
             ->orderBy('bookings_table.ID', 'DESC')
             ->find();
+        //return $this->select()->orderBy('ID', 'DESC')->findAll();
+    }
+    public function getAllDeletedBookingsForAdminDashboard(string $startDate, string $endDate): array
+    {
+        $rangeTimeStamp = $this->makeFullDateTimeStamp($startDate, $endDate);
+
+        return $this->select('bookings_table.*, users.USER_NAME as agent_name')
+            ->join('users', 'users.user_id = bookings_table.agent', 'left')
+            ->onlyDeleted()
+            ->where('bookings_table.created_at >=', $rangeTimeStamp['startDate'])
+            ->where('bookings_table.created_at <=', $rangeTimeStamp['endDate'])
+            ->findAll();
         //return $this->select()->orderBy('ID', 'DESC')->findAll();
     }
     public function getBookingsByEmployeeID(int $employeeID, string $startDate, string $endDate): array

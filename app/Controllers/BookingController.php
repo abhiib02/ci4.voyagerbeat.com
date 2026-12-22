@@ -590,6 +590,7 @@ class BookingController extends BaseController
             'perPersonSharing'   => $this->request->getPost('perPersonSharing'),
             'amount'             => $this->request->getPost('amount'),
             'total_package_cost' => $this->request->getPost('total_package_cost'),
+            'deleted_at' => $this->request->getPost('deleted_at'),
         ];
         $this->BookingModel->updateConfirmedBookingByID($ID, $patchedData);
 

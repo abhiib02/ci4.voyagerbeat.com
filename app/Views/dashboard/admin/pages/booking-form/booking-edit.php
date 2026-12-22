@@ -144,7 +144,7 @@
                                         id="agent"
                                         name="agent"
                                         required>
-                                    <label for="address">Agent</label>
+                                    <label for="agent">Agent</label>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
@@ -157,7 +157,7 @@
                                         id="package_id"
                                         name="package_id"
                                         required>
-                                    <label for="address">Package ID</label>
+                                    <label for="package_id">Package ID</label>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
@@ -170,7 +170,7 @@
                                         id="package_name"
                                         name="package_name"
                                         required>
-                                    <label for="address">Package Name</label>
+                                    <label for="package_name">Package Name</label>
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
@@ -182,9 +182,23 @@
                                         <option value="1">Yes</option>
                                     </select>
 
-                                    <label for="address">gst_include</label>
+                                    <label for="gst_include">gst_include</label>
                                 </div>
                             </div>
+                            <?php if ($BookingData->deleted_at): ?>
+                                <div class="col-12 col-md-6">
+                                    <div class="form-floating mb-3">
+                                        <select class="form-select" id="deleted_at"
+                                            name="deleted_at" required>
+                                            <option value="<?= $BookingData->deleted_at ?>" selected><?= $BookingData->deleted_at ?></option>
+                                            <option value=NULL>No</option>
+                                            <option value="1">Yes</option>
+                                        </select>
+
+                                        <label for="deleted_at">deleted_at</label>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                         </div>
                     </div>
                     <div class="card-footer d-flex justify-content-between">

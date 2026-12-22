@@ -232,6 +232,7 @@ trait Admin
 
         $employeeID  = $this->request->getGet('employee_id');
         $customer_id = $this->request->getGet('customer_id');
+        $deleted = $this->request->getGet('deleted');
         $all         = $this->request->getGet('all');
 
         if ($customer_id !== null && $all !== null) {
@@ -244,6 +245,10 @@ trait Admin
         }
         if ($employeeID !== null) {
             $this->data['Bookings'] = $this->BookingModel->getBookingsByEmployeeID($employeeID, $this->data['startdate'], $this->data['enddate']);
+            return;
+        }
+        if ($deleted !== null) {
+            $this->data['Bookings'] = $this->BookingModel->getAllDeletedBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
             return;
         }
         $this->data['Bookings'] = $this->BookingModel->getAllBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
