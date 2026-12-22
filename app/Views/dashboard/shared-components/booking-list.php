@@ -172,6 +172,7 @@
                                         <li><a class="dropdown-item" href="/edit-booking/<?= $booking->ID ?>"> <i class='bx bx-edit-alt'></i> Edit Booking</a></li>
                                         <li><a class="dropdown-item" onclick="openModel('updatePoints-<?= $booking->user_id ?>')"> <i class='bx bx-plus-circle'></i> Update Points</a></li>
                                         <li><a class="dropdown-item" onclick="resendToSheet('<?= $booking->order_id ?>')"><img width="15px" src="https://ssl.gstatic.com/docs/spreadsheets/spreadsheets-2026-v3.ico" alt=""> Resend to Google Sheet</a></li>
+
                                     <?php endif; ?>
                                     <?php if (auth('Admin', 'Employee')): ?>
                                         <?php if ($booking->customer_access): ?>
@@ -185,6 +186,9 @@
                                 </ul>
 
                             </div>
+                            <?php if (str_contains($booking->order_id, 'order_') && $booking->customer_access): ?>
+                                <button href="#" type="button" class=" btn btn-sm btn-outline-dark" onclick="copyLink()" data-link="<?= base_url() ?>booking-confirmation-form/<?= $booking->order_id; ?>?prefill=1"> Copy Link</button>
+                            <?php endif; ?>
                             <?php if (!str_contains($booking->order_id, 'order_') && $booking->customer_access): ?>
                                 <button type="button" id="copyLinkBtn" class=" btn btn-sm btn-outline-dark" data-link="<?= base_url() ?>booking-confirmation-form/<?= $booking->order_id; ?>" onclick="copyLink()">Copy_Link</button>
                             <?php endif; ?>
