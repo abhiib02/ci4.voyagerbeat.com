@@ -308,10 +308,15 @@ trait Manager
     private function loadBookingList_Manager(): void
     {
         $customer_id = $this->request->getGet('customer_id');
+        $deleted = $this->request->getGet('deleted');
         if ($customer_id !== null) {
             $this->data['Bookings'] = $this->BookingModel->getBookingsByCustomerID($customer_id, $this->data['startdate'], $this->data['enddate']);
         } else {
             $this->data['Bookings'] = $this->BookingModel->getAllBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
+        }
+        if ($deleted !== null) {
+            $this->data['Bookings'] = $this->BookingModel->getAllDeletedBookingsForAdminDashboard($this->data['startdate'], $this->data['enddate']);
+            return;
         }
         $this->data['pager'] = $this->BookingModel->pager;
     }

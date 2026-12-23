@@ -5,16 +5,27 @@
  * @var array $Bookings
  */
 ?>
-
+<?php
+$request = service('request');
+$deleted  = $request->getGet('deleted');
+?>
 <div class="d-flex justify-content-start gap-2">
+
     <div>
         <?= view('dashboard/shared-components/custom-from-to-date-selector') ?>
     </div>
+
     <div style="align-content: center;">
         <?php if (auth('Admin', 'Manager')): ?>
-            <a href="?deleted=1" class="fw-bold btn btn-sm btn-secondary">Show Deleted Bookings</a>
+            <?php if ($deleted): ?>
+                <h3 style="align-content: center;" class="text-danger">Deleted Bookings</h3>
+            <?php endif; ?>
+            <?php if (!$deleted): ?>
+                <a href="?deleted=1" class="fw-bold btn btn-sm btn-outline-danger"><i class='bx bxs-trash'></i> Deleted Bookings</a>
+            <?php endif; ?>
         <?php endif; ?>
     </div>
+
 </div>
 <div class="border rounded">
     <table class="table table-hover" id="datatable" data-order='[[ 0, "desc" ]]'>
