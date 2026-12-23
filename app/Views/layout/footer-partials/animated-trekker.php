@@ -1,10 +1,12 @@
 <style>
     .trekker {
         width: 100%;
+        height: 106px;
         background-image: url(/assets/anim/road-mountains.svg);
         background-size: 192px;
         background-repeat: repeat-x;
         background-position: bottom;
+        display: inline-flex;
     }
 
     .img-wrapper {
@@ -14,7 +16,7 @@
 
         background-size: cover;
         background-position: 0px 0px;
-        animation: walk 55s infinite linear;
+        animation: walk calc(1s * var(--duration, 55)) infinite linear;
         mix-blend-mode: darken;
     }
 
@@ -32,6 +34,13 @@
     <div class="img-wrapper">
         <lord-icon
             src="/assets/anim/wired-flat-661-person-hiking.json"
+            trigger="loop"
+            style="width: 100px; height: 100px;">
+        </lord-icon>
+    </div>
+    <div class="img-wrapper" style="--duration:30;">
+        <lord-icon
+            src="/assets/anim/reindeer.json"
             trigger="loop"
             style="width: 100px; height: 100px;">
         </lord-icon>
