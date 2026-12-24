@@ -64,9 +64,9 @@
         TravelersData.forEach((traveler) => {
 
             result += `
-                  <li class="col-sm-12 col-md-3 border rounded-3">
+                  <li style="width: fit-content; padding: 0px 30px;" class="rounded-3 shadow  border-start border-4 ${(((traveler.gender || '').toLowerCase())=="male") ? 'border-primary':'border-danger-subtle' }">
                      <div class="ms-2 me-auto">
-                      <table class="table table-sm table-borderless">
+                      <table class="table table-sm">
                       <tr>
                         <td>Name</td>
                         <td class="fw-bold">${traveler.name}</td>

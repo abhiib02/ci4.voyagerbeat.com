@@ -87,8 +87,8 @@ $deleted  = $request->getGet('deleted');
                                         </div>
                                     </div>
 
-                                    <div class="card-body">
-                                        <ol class="row" style="width: 80vw;list-style-type: none;padding:0;" id="output-dialog-<?= $booking->ID; ?>"></ol>
+                                    <div class="card-body p-5">
+                                        <ol class="row" style="width: 80vw;list-style-type: none;padding:0;display: flex;gap: 10px;flex-wrap: wrap;" id="output-dialog-<?= $booking->ID; ?>"></ol>
                                     </div>
                                     <div class="card-footer">
                                         <button class="btn btn-sm btn-outline-dark" onclick="document.querySelector('#travelers-dialog-<?= $booking->ID ?>').close();">Close</button>

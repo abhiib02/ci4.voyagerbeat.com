@@ -61,8 +61,8 @@
                                                     <button class="btn btn-sm btn-outline-dark" onclick="document.querySelector('#travelers-dialog-<?= $booking->ID; ?>').close();"><i class='bx bx-x'></i></button>
                                                 </div>
                                             </div>
-                                            <div class="card-body">
-                                                <ol class="row" style="width: 80vw;list-style-type: none;" id="output-dialog-<?= $booking->ID; ?>"></ol>
+                                            <div class="card-body p-5">
+                                                <ol class="row" style="width: 80vw;list-style-type: none;display: flex;gap: 10px;flex-wrap: wrap;" id="output-dialog-<?= $booking->ID; ?>"></ol>
                                             </div>
                                             <div class="card-footer">
                                                 <button class="btn btn-sm btn-outline-dark" onclick="document.querySelector('#travelers-dialog-<?= $booking->ID ?>').close();">Close</button>

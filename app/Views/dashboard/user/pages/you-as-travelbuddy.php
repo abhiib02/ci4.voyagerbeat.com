@@ -47,7 +47,7 @@
                                                      <button class="btn btn-sm btn-outline-dark" onclick="document.querySelector('#travelers-dialog-<?= $tbbooking->ID ?>').close();"><i class='bx bx-x'></i></button>
                                                  </div>
                                              </div>
-                                             <div class="card-body">
+                                             <div class="card-body p-5">
                                                  <ol class="list-group list-group-numbered" id="output-dialog-<?= $tbbooking->ID ?>"></ol>
                                              </div>
                                              <div class="card-footer">
