@@ -3,7 +3,11 @@
 /**
  * @var array $Departures
  * @var string $todaydate
+ * @var int $totalAdults
  */
+?>
+<?php $totalAdults = 0;
+$totalAdults = array_sum(array_column($Departures, 'adults'));
 ?>
 <div class="d-flex justify-content-between">
     <div>
@@ -25,7 +29,7 @@
                 <th>Pick and Drop (Ignore first number)</th>
                 <th>Name</th>
                 <th>Contact</th>
-                <th>Adults</th>
+                <th>Adults (<?= $totalAdults ?>)</th>
                 <th>Pax Details</th>
                 <th>Action</th>
             </tr>
@@ -39,6 +43,7 @@
                     $month = date('m', strtotime($date));
                     $year = date('Y', strtotime($date));
                     $lastday = date('t', strtotime($date));
+                    $totalAdults = $totalAdults + (int)$departure->adults
                     ?>
                     <tr>
                         <td><?= $departure->date ?></td>
