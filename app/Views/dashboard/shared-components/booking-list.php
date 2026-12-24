@@ -125,7 +125,7 @@ $deleted  = $request->getGet('deleted');
                             <?php endif; ?>
                         <?php endif; ?>
                     </td>
-                    <td><?= $booking->payment_status ?></td>
+                    <td><?= ($booking->payment_status == 'Payment Recieved') ? '✅ Payment Recieved' : '❌ No Payment Recieved' ?></td>
                     <td>
 
                         <?php if (auth('Admin', 'Manager')): ?>
