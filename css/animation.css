@@ -215,3 +215,12 @@
             transform: scale(1);
   }
 }
+.hue-cycle {
+  color: #ff4d6d;
+  animation: hueShift 6s linear infinite;
+}
+
+@keyframes hueShift {
+  from { filter: hue-rotate(0deg); }
+  to   { filter: hue-rotate(360deg); }
+}

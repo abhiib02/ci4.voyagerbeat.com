@@ -19,7 +19,19 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
         </form>
     </div>
 </div>
+<style>
+    .gender-ratio-anchor {
+        anchor-name: --my-anchor;
+    }
 
+    .gender-ratio-target {
+        position: absolute;
+        position-anchor: --my-anchor;
+
+        position-area: bottom;
+        position-visibility: no-overflow;
+    }
+</style>
 <div class="border rounded">
     <table class="table table-hover" id="datatable" data-order='[[ 0, "desc" ]]'>
         <thead class="table-light">
@@ -37,13 +49,26 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
         <tbody>
 
             <?php if (!empty($Departures)): ?>
-                <?php foreach (($Departures ?? []) as $departure) : ?>
+                <?php foreach (($Departures ?? []) as $index => $departure) : ?>
                     <?php $date = date($departure->created_at);
                     $day = date('d', strtotime($date));
                     $month = date('m', strtotime($date));
                     $year = date('Y', strtotime($date));
                     $lastday = date('t', strtotime($date));
-                    $totalAdults = $totalAdults + (int)$departure->adults
+                    $totalAdults = $totalAdults + (int)$departure->adults;
+                    $paxDetailArrofObj = json_decode($departure->pax_details);
+                    $males = 0;
+                    $females = 0;
+                    $other = 0;
+                    foreach ($paxDetailArrofObj as $pax) {
+                        if ($pax->gender == 'Male') {
+                            $males++;
+                        } elseif ($pax->gender == 'Female') {
+                            $females++;
+                        } else {
+                            $other++;
+                        }
+                    }
                     ?>
                     <tr>
                         <td><?= $departure->date ?></td>
@@ -51,7 +76,17 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
                         <td><?= $departure->travelmode ?></td>
                         <td><?= $departure->name ?></td>
                         <td><?= $departure->contact ?></td>
-                        <td><?= $departure->adults ?></td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-dark gender-ratio-anchor" popovertarget="GenderRatio"><?= $departure->adults ?></button>
+                            <div id="GenderRatio" popover class="gender-ratio-target border rounded-3 p-2">
+                                <ul class="list-unstyled">
+                                    <li>🧑‍🦰 Male : <span class="text-primary fw-bold"><?= $males ?></span></li>
+                                    <li>👩‍🦰 Female : <span class="text-danger fw-bold"><?= $females ?></span></li>
+                                    <li>🌈 Other : <span class="hue-cycle fw-bold"><?= $other ?></span></li>
+                                </ul>
+                            </div>
+
+                        </td>
                         <td>
                             <?php if ($departure->pax_details && $departure->pax_details != "{}"): ?>
                                 <button class="btn btn-sm btn-outline-dark" data-booking-id="<?= $departure->ID ?>" data-travelers="<?= esc($departure->pax_details, 'attr') ?>" onclick="showTravelersModel()">Show</button>
