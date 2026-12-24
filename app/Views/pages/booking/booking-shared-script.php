@@ -145,3 +145,26 @@
         });
     });
 </script>
+<script>
+    const tripInput = document.getElementById('contact_trip');
+    const altInput = document.getElementById('contact_alt');
+
+    function checkContacts() {
+        const isSame = altInput.value !== '' && tripInput.value === altInput.value;
+
+        // Shows or hides the Bootstrap error
+        altInput.classList.toggle('is-invalid', isSame);
+
+        // Blocks form submission while the numbers match
+        altInput.setCustomValidity(
+            isSame ? 'Alternative contact cannot be the same as the trip contact.' : ''
+        );
+    }
+
+    [tripInput, altInput].forEach(input => {
+        input.addEventListener('input', () => {
+            input.value = input.value.replace(/\D/g, ''); // digits only
+            checkContacts();
+        });
+    });
+</script>

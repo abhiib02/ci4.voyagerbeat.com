@@ -83,31 +83,21 @@
                                 </div>
                             </div>
                             <div class="col-12 col-md-6">
-                                <div class="form-floating">
-
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="contact_trip"
-                                        name="contact_trip"
-                                        inputmode="numeric"
-                                        pattern="\d{1,10}"
-                                        minlength="10" maxlength="10" required>
+                                <div class="form-floating mb-3">
+                                    <input type="text" class="form-control" id="contact_trip" name="contact_trip"
+                                        inputmode="numeric" pattern="\d{10}" minlength="10" maxlength="10" required>
                                     <label for="contact_trip">Contact (For During Trip)</label>
                                 </div>
                             </div>
+
                             <div class="col-12 col-md-6">
                                 <div class="form-floating mb-3">
-
-                                    <input
-                                        type="text"
-                                        class="form-control"
-                                        id="contact_alt"
-                                        name="contact_alt"
-                                        inputmode="numeric"
-                                        pattern="\d{1,10}"
-                                        minlength="10" maxlength="10" required>
+                                    <input type="text" class="form-control" id="contact_alt" name="contact_alt"
+                                        inputmode="numeric" pattern="\d{10}" minlength="10" maxlength="10" required>
                                     <label for="contact_alt">Alternative Contact (For Emergency Purpose)</label>
+                                    <div class="invalid-feedback">
+                                        Alternative contact cannot be the same as the trip contact.
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-12 col-md-12">
