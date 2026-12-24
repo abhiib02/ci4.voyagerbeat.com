@@ -19,19 +19,7 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
         </form>
     </div>
 </div>
-<style>
-    .gender-ratio-anchor {
-        anchor-name: --my-anchor;
-    }
 
-    .gender-ratio-target {
-        position: absolute;
-        position-anchor: --my-anchor;
-
-        position-area: bottom;
-        position-visibility: no-overflow;
-    }
-</style>
 <div class="border rounded">
     <table class="table table-hover" id="datatable" data-order='[[ 0, "desc" ]]'>
         <thead class="table-light">
@@ -77,15 +65,10 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
                         <td><?= $departure->name ?></td>
                         <td><?= $departure->contact ?></td>
                         <td>
-                            <button class="btn btn-sm btn-outline-dark gender-ratio-anchor" popovertarget="GenderRatio"><?= $departure->adults ?></button>
-                            <div id="GenderRatio" popover class="gender-ratio-target border rounded-3 p-2">
-                                <ul class="list-unstyled">
-                                    <li>🧑‍🦰 Male : <span class="text-primary fw-bold"><?= $males ?></span></li>
-                                    <li>👩‍🦰 Female : <span class="text-danger fw-bold"><?= $females ?></span></li>
-                                    <li>🌈 Other : <span class="hue-cycle fw-bold"><?= $other ?></span></li>
-                                </ul>
-                            </div>
-
+                            [ <b><?= $departure->adults ?></b> ] |
+                            <b>Male :</b> <span class="text-primary fw-bold"><?= $males ?></span> |
+                            <b>Female :</b> <span class="text-danger fw-bold"><?= $females ?></span> |
+                            <b>Other :</b> <span class="hue-cycle fw-bold"><?= $other ?></span>
                         </td>
                         <td>
                             <?php if ($departure->pax_details && $departure->pax_details != "{}"): ?>
