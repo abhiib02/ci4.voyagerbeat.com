@@ -8,6 +8,29 @@
 ?>
 <?php $totalAdults = 0;
 $totalAdults = array_sum(array_column($Departures, 'adults'));
+$totalMale = 0;
+$totalFemale = 0;
+$totalOther = 0;
+foreach (($Departures ?? []) as $index => $departure) {
+    $paxDetailArrofObj = json_decode($departure->pax_details);
+    $males = 0;
+    $females = 0;
+    $other = 0;
+    foreach ($paxDetailArrofObj as $pax) {
+        if ($pax->gender == 'Male') {
+            $males++;
+        } elseif ($pax->gender == 'Female') {
+            $females++;
+        } else {
+            $other++;
+        }
+    }
+
+    $totalMale = $totalMale + $males;
+    $totalFemale = $totalFemale + $females;
+    $totalOther = $totalOther + $other;
+}
+
 ?>
 <div class="d-flex justify-content-between">
     <div>
@@ -29,7 +52,7 @@ $totalAdults = array_sum(array_column($Departures, 'adults'));
                 <th>Pick and Drop (Ignore first number)</th>
                 <th>Name</th>
                 <th>Contact</th>
-                <th>Adults (<?= $totalAdults ?>)</th>
+                <th>Adults (<?= $totalAdults ?>) | M [<?= $totalMale ?>] F [<?= $totalFemale ?>] O [<?= $totalOther ?>]</th>
                 <th>Pax Details</th>
                 <th>Action</th>
             </tr>
