@@ -121,6 +121,26 @@ $TAGS = explode(',', $package->TAGS);
             <?php endif; ?>
 
             <?= view('pages/packages/component/cost-section-sidebar', ['package' => $package]) ?>
+
+            <b>Note</b>
+
+            <ul>
+
+                <li>GST 5% Extra</li>
+
+                <li>Extra Bedding will be on floor</li>
+
+                <li>Price may change without any prior notice</li>
+
+                <li>Early Check-Ins and late Check-Outs are not permissible, as we cannot abide hotel policies</li>
+
+                <li>⁠Extra Mattress will be provided for triple sharing and quad sharing</li>
+
+                <li> ⁠4x4 Vehicle charges are not included in package price.</li>
+
+                <li>Complete Itinerary will be followed but can be altered as per the requirement without intimation.</li>
+
+            </ul>
         </section>
         <section class="container mb-3" id="dates">
             <p class=" fw-bold my-1 text-capitalize">Dates</p>

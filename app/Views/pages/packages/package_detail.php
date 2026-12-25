@@ -166,6 +166,27 @@ $TAGS = explode(',', $package->TAGS);
                                 <div class="col-lg-6  col-12">
                                     <?= view('pages/packages/component/cost-section-table', ['package' => $package]) ?>
                                 </div>
+                                <div class="col-lg-6 col-12">
+                                    <b>Note</b>
+
+                                    <ul>
+
+                                        <li>GST 5% Extra</li>
+
+                                        <li>Extra Bedding will be on floor</li>
+
+                                        <li>Price may change without any prior notice</li>
+
+                                        <li>Early Check-Ins and late Check-Outs are not permissible, as we cannot abide hotel policies</li>
+
+                                        <li>⁠Extra Mattress will be provided for triple sharing and quad sharing</li>
+
+                                        <li> ⁠4x4 Vehicle charges are not included in package price.</li>
+
+                                        <li>Complete Itinerary will be followed but can be altered as per the requirement without intimation.</li>
+
+                                    </ul>
+                                </div>
                             </div>
                         </div>
                         <div class="tab-pane fade" id="misc-tab-pane" role="tabpanel" aria-labelledby="contact-tab" tabindex="0">
