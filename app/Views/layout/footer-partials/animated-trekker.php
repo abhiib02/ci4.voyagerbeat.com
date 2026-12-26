@@ -39,14 +39,14 @@
             style="width: 100px; height: 100px;">
         </lord-icon>
     </div>
-    <div class="img-wrapper" style="--duration:20;">
+    <!-- <div class="img-wrapper" style="--duration:20;">
         <lord-icon
             src="/assets/anim/reindeer.json"
             trigger="loop"
             state="loop-run"
             style="width: 100px; height: 100px;">
         </lord-icon>
-    </div>
+    </div> -->
 </div>
 <script>
     var lordLoaded = false;
