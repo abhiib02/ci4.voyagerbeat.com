@@ -51,7 +51,7 @@
                                 <td><?= $coupon->Coupon_Type; ?></td>
                                 <td><?= $coupon->Coupon_Worth; ?></td>
                                 <td><?= $coupon->Coupon_Count; ?></td>
-                                <td><?= $coupon->Created_at; ?></td>
+                                <td><?= format_ist($coupon->Created_at); ?></td>
                                 <td><?= $coupon->Coupon_Validity; ?></td>
                                 <td>
 

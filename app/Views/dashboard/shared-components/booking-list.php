@@ -33,7 +33,7 @@ $deleted  = $request->getGet('deleted');
             <tr>
                 <!-- <th>ID</th> -->
                 <!-- <th>Order ID</th> -->
-                <th>Booking Date (UTC) </th>
+                <th>Booking Date (IST) </th>
                 <th>Agent</th>
                 <th>Name / Contact</th>
                 <th>Pax_Details</th>
@@ -44,7 +44,7 @@ $deleted  = $request->getGet('deleted');
                 <th>Trip Status</th>
                 <th>Note</th>
                 <th>Customer Filled Form</th>
-                <th>Last Updated (UTC)</th>
+                <th>Last Updated (IST)</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -54,7 +54,7 @@ $deleted  = $request->getGet('deleted');
                 <tr>
                     <!-- <td><?= $booking->ID ?></td> -->
                     <!-- <td><?= substr($booking->order_id, 0, 20) ?></td> -->
-                    <td><?= $booking->created_at ?></td>
+                    <td><?= format_ist($booking->created_at) ?></td>
                     <td><?= (!empty($booking->agent_name)) ? $booking->agent_name : '<b>Online</b>'  ?></td>
                     <td>
                         <p class="m-1"><?= $booking->name ?></p>
@@ -184,7 +184,7 @@ $deleted  = $request->getGet('deleted');
                         <?php endif; ?>
 
                     </td>
-                    <td><?= $booking->updated_at ?></td>
+                    <td><?= format_ist($booking->updated_at) ?></td>
                     <td>
                         <div class="d-flex gap-1">
 

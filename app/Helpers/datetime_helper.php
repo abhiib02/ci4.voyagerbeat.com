@@ -19,3 +19,15 @@ if (! function_exists('getMonthName')) {
         return DateTime::createFromFormat('!m', $monthNumber)->format('F');
     }
 }
+if (! function_exists('format_ist')) {
+    function format_ist(?string $utcDate, string $format = 'd M Y, h:i A'): string
+    {
+        if (empty($utcDate)) {
+            return '-';
+        }
+
+        return (new DateTime($utcDate, new DateTimeZone('UTC')))
+            ->setTimezone(new DateTimeZone('Asia/Kolkata'))
+            ->format($format);
+    }
+}
