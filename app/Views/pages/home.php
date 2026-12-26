@@ -319,12 +319,12 @@ $isthour = $dt->format('G');
             </p>
         </div>
         <?php $destionation_3d = [
-            [
-                'name' => 'Almaty',
-                'image_l1' => '../../assets/dest_int/almaty.webp?v=2',
-                'image_l2' => '../../assets/dest_int/almaty-3d.webp?v=2',
-                'link' => '/packages/Almaty',
-            ],
+            // [
+            //     'name' => 'Almaty',
+            //     'image_l1' => '../../assets/dest_int/almaty.webp?v=2',
+            //     'image_l2' => '../../assets/dest_int/almaty-3d.webp?v=2',
+            //     'link' => '/packages/Almaty',
+            // ],
             [
                 'name' => 'Baku',
                 'image_l1' => '../../assets/dest_int/baku.webp?v=2',
