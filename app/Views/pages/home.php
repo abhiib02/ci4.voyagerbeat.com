@@ -193,7 +193,7 @@ $isthour = $dt->format('G');
                     <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/spiti-layer.webp'); --mul:0;"></div>
                 <?php endif; ?>
             <?php endif; ?>
-            <!-- <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/santa.png');--mul:-0.01;filter:brightness(1.5);"></div> -->
+            <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/santa.png');--mul:-0.01;filter:brightness(1.5);"></div>
         </div>
         <div class="overlayLayer"></div>
 
