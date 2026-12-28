@@ -14,12 +14,28 @@ class EmailService
         $email = Services::email();
         switch ($data["type"]) {
             case 'gift':
+                $email->setSubject('Loyalty Points Added to Your Account');
+                $messageHtml = view('emails/loyality_points/loyalty_points_email', ['data' => $data]);
+                break;
+            case 'inconvenience':
+                $email->setSubject('Points Added to Your Account');
+                $messageHtml = view('emails/loyality_points/inconvenience_points_email', ['data' => $data]);
+                break;
+            case 'diwali':
                 $email->setSubject('Diwali Gift Points Added to Your Account');
-                $messageHtml = view('emails/diwali_gift_points_email', ['data' => $data]);
+                $messageHtml = view('emails/loyality_points/diwali_gift_points_email', ['data' => $data]);
+                break;
+            case 'christmas':
+                $email->setSubject('Christmas Gift Points Added to Your Account');
+                $messageHtml = view('emails/loyality_points/christmas_points_email', ['data' => $data]);
+                break;
+            case 'new-year':
+                $email->setSubject('New Year Gift Points Added to Your Account');
+                $messageHtml = view('emails/loyality_points/newyear_points_email', ['data' => $data]);
                 break;
             default:
                 $email->setSubject('Loyalty Points Added to Your Account');
-                $messageHtml = view('emails/loyalty_points_email', ['data' => $data]);
+                $messageHtml = view('emails/loyality_points/loyalty_points_email', ['data' => $data]);
                 break;
         }
 

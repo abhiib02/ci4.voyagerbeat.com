@@ -88,7 +88,7 @@ class PointsController extends BaseController
     public function giveawayPointsProcess()
     {
         $rules = [
-            'points' => 'required|integer|less_than[1000]',
+            'points' => 'required|integer|less_than[1001]',
             'customer_ids' => 'required'
         ];
 
@@ -102,9 +102,10 @@ class PointsController extends BaseController
 
         $points = (int)$this->request->getPost('points');
         $customer_ids = $this->request->getPost('customer_ids');
+        $giveawayType = $this->request->getPost('giveaway_type');
 
         foreach ($customer_ids as $user_id) {
-            $this->PointModel->AddPoints((int)$user_id, $points, 'gift');
+            $this->PointModel->AddPoints((int)$user_id, $points, $giveawayType);
         }
 
         $this->session->setFlashdata('FlashMessage', [

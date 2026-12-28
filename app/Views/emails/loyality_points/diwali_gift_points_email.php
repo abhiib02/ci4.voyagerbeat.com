@@ -122,7 +122,7 @@
                     <tr>
                         <td class="pad" align="center" style="padding:20px 40px 28px 40px;border-top:1px solid #efdfb8;font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8a7a68;">
                             <?= env('app.name') ?><br>
-                            You’re receiving this email because you’re a booked trip with <?= env('app.name') ?>.<br>
+                            You’re receiving this email because you have booked trip with <?= env('app.name') ?>.<br>
                         </td>
                     </tr>
 

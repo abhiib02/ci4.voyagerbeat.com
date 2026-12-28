@@ -32,10 +32,28 @@
             <?= csrf_field() ?>
             <div class="modal-body">
                 <!-- Points Input -->
-                <div class="mb-3">
-                    <label for="points" class="form-label font-weight-bold">Points to Giveaway (Max: 1000)</label>
-                    <input type="number" class="form-control form-control-sm" name="points" id="points" required placeholder="e.g. 100" max="1000" min="1">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="points" class="form-label font-weight-bold">Points to Giveaway (Max: 1000)</label>
+                            <input type="number" class="form-control form-control-sm" name="points" id="points" required placeholder="e.g. 100" max="1000" min="1">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="mb-3">
+                            <label for="points" class="form-label font-weight-bold">Giveaway Type</label>
+                            <select name="giveaway_type" class="form-select form-select-sm" id="">
+                                <option value="gift" selected>Gift</option>
+                                <option value="inconvenience">Inconvenience</option>
+                                <option value="diwali">Diwali</option>
+                                <option value="christmas">Christmas</option>
+                                <option value="new-year">New Year</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
+
+
 
                 <!-- Select All Checkbox -->
                 <div class="form-check mb-2">

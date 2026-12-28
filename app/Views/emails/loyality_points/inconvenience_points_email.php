@@ -56,15 +56,18 @@
                     <!-- Logo -->
                     <tr>
                         <td class="pad" align="center" style="padding:32px 40px 8px 40px;font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:bold;color:#1f4d3a;">
-                            [Brand Name]
+                            <img src="<?= getenv('app.LogoPath') ?>" alt="<?= getenv('app.Name') ?>" width="100"><br>
+                            <?= env('app.name') ?>
                         </td>
                     </tr>
 
                     <!-- Message -->
                     <tr>
                         <td class="pad" style="padding:24px 40px 24px 40px;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:26px;color:#3b3833;">
-                            Hi <?= $data['user_name'] ?>,<br><br>
-                            Thanks for your recent booking with <?= env('app.name') ?>. We’ve added <strong><?= $data['points_earned'] ?></strong> points to your account for your last booking.
+                            Dear <?= $data['user_name'] ?>,<br><br>
+                            We sincerely apologize for the inconvenience caused.<br><br>
+                            As a gesture of goodwill, we have added <?= $data['points_earned'] ?> points to your account as compensation for the inconvenience you experienced.<br><br>
+                            Thank you for your patience and understanding. We appreciate your continued support.
                         </td>
                     </tr>
 
