@@ -351,19 +351,21 @@
                                     4. Adherence to Safety Protocols
                                     I agree to follow all applicable rules, instructions, and safety protocols. I acknowledge that the ultimate responsibility for my personal safety remains solely with me at all times.
                                 </p>
+                                <p> 5. Adverse Weather & Emergency Situations
+                                    In case of extreme weather conditions, natural calamities, road closures, or other unforeseen circumstances beyond the company's control, any additional or alternate accommodation arrangements required will be at the customer's expense. Any rescue, evacuation, or emergency assistance required under such circumstances will also be chargeable to the customer. The company shall not be held liable for any additional expenses, losses, or delays arising from such unavoidable situations.</p>
                                 <p>
-                                    5. Duty to Withdraw
+                                    6. Duty to Withdraw
                                     I agree to immediately cease participation and notify the nearest official if:
                                     I observe any unusual hazard or unsafe condition.
                                     I experience a deterioration in my physical or mental fitness.
                                     I feel that the activity has exceeded my personal comfort level or the capability of my equipment.
                                 </p>
                                 <p>
-                                    6. Waiver and Release of Liability
+                                    7. Waiver and Release of Liability
                                     I hereby waive any and all claims and release the Releasees from any liability for personal injury, death, property damage, or any other loss sustained during the Activities. This release applies to any cause whatsoever, including but not limited to negligence, breach of contract, or breach of any statutory or other duty of care on the part of the Releasees.
                                 </p>
                                 <p>
-                                    7. Media Consent and Usage
+                                    8. Media Consent and Usage
                                     I grant irrevocable and unconditional consent to Voyagers Beat and its affiliates to use, edit, publish, and copyright my name, likeness, photograph, and voice (the "Applicant Information") in any media for advertising, promotional, or administrative purposes. This right is granted in perpetuity (or for a minimum of 10 years where prescribed by law) without further compensation or approval.
                                 </p>
                                 <p>

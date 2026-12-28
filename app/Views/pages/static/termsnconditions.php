@@ -50,6 +50,7 @@
             <ol>
                 <li>Voyagers Beat makes every reasonable effort to follow the published trip itinerary and maintain the planned schedule.</li>
                 <li>However, due to unforeseen circumstances such as bad weather, road closures, landslides, natural calamities, government restrictions, traffic conditions, local regulations, or other operational challenges, changes may become necessary.</li>
+                <li>In case of extreme weather conditions, natural calamities, road closures, or other unforeseen circumstances beyond the company's control, any additional or alternate accommodation arrangements required will be at the customer's expense. Any rescue, evacuation, or emergency assistance required under such circumstances will also be chargeable to the customer. The company shall not be held liable for any additional expenses, losses, or delays arising from such unavoidable situations.</li>
                 <li>The management reserves the right to modify, reschedule, or reverse the itinerary whenever required for operational feasibility and traveller safety.</li>
                 <li>In case of an itinerary change or reversal, Voyagers Beat will make reasonable efforts to retain the original package inclusions and services, wherever practically possible.</li>
                 <li>Any significant changes will be communicated to travellers in advance whenever circumstances permit.</li>
