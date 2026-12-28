@@ -157,7 +157,6 @@ class EmailService
             return 0;
         }
     }
-
     public function sendOTPtoEmail(string $email, string $OTP)
     {
         $session = Services::session();
