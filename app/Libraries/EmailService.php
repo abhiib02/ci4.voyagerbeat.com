@@ -12,32 +12,21 @@ class EmailService
     {
 
         $email = Services::email();
-        switch ($data["type"]) {
-            case 'gift':
-                $email->setSubject('Loyalty Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/loyalty_points_email', ['data' => $data]);
-                break;
-            case 'inconvenience':
-                $email->setSubject('Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/inconvenience_points_email', ['data' => $data]);
-                break;
-            case 'diwali':
-                $email->setSubject('Diwali Gift Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/diwali_gift_points_email', ['data' => $data]);
-                break;
-            case 'christmas':
-                $email->setSubject('Christmas Gift Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/christmas_points_email', ['data' => $data]);
-                break;
-            case 'new-year':
-                $email->setSubject('New Year Gift Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/newyear_points_email', ['data' => $data]);
-                break;
-            default:
-                $email->setSubject('Loyalty Points Added to Your Account');
-                $messageHtml = view('emails/loyality_points/loyalty_points_email', ['data' => $data]);
-                break;
-        }
+
+        $giveaway_mail_template = match ($data["type"]) {
+            'gift'          => ['subject' => 'Loyalty Points Added to Your Account', 'template' => 'loyalty_points_email'],
+            'inconvenience' => ['subject' => 'Points Added to Your Account', 'template' => 'inconvenience_points_email'],
+            'diwali'        => ['subject' => 'Diwali Gift Points Added to Your Account', 'template' => 'diwali_gift_points_email'],
+            'christmas'     => ['subject' => 'Christmas Gift Points Added to Your Account', 'template' => 'christmas_points_email'],
+            'new-year'      => ['subject' => 'New Year Gift Points Added to Your Account', 'template' => 'newyear_points_email'],
+            default         => ['subject' => 'Loyalty Points Added to Your Account', 'template' => 'loyalty_points_email'],
+        };
+
+        $subject = $giveaway_mail_template['subject'];
+        $email_template = $giveaway_mail_template['template'];
+
+        $email->setSubject($subject);
+        $messageHtml = view("emails/loyality_points/$email_template", ['data' => $data]);
 
         $email->setFrom(env('contact_form_sender_email'), env('app.name'));
         $email->setTo($data['user_email']);
