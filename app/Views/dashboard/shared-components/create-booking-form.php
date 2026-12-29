@@ -137,10 +137,11 @@
                         <input type="number" class="form-control" placeholder="Traveler Cost" name="perPersonCost[]" required>
                         <select class="form-select" name="perPersonSharing[]" required>
                         <option value="" selected disabled>Choose...</option>
-                        <option value="Quad Sharing">Quad Sharing</option>
-                        <option value="Triple Sharing">Triple Sharing</option>
-                        <option value="Double Sharing">Double Sharing</option>
-                        <option value="Solo Sharing">Solo Sharing</option>
+                        <option value="Group Sharing (3-4 Persons in 1 Room)">Group Sharing (3-4 Persons in 1 Room)</option>
+                        <option value="Quad Sharing (4 Persons in 1 Room)">Quad Sharing (4 Persons in 1 Room)</option>
+                        <option value="Triple Sharing (3 Persons in 1 Room)">Triple Sharing  (3 Persons in 1 Room)</option>
+                        <option value="Double Sharing (2 Persons in 1 Room)">Double Sharing (2 Persons in 1 Room)</option>
+                        <option value="Solo Sharing (1 Persons in 1 Room)">Solo Sharing (1 Persons in 1 Room)</option>
                     </select>
                     </div>
                     
