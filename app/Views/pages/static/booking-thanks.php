@@ -6,6 +6,7 @@
  * @var int $couponworth
  * @var string $defaultContact
  * @var string $defaultmails
+ * @var string $cssversion
  */
 ?>
 
@@ -244,7 +245,9 @@
                         * Please check your email this receipt has been sent to your email address as well.
                     </small>
                     <hr>
+                    <p>Booking this Trip you agreed to Our <a href="/term-conditions">Terms & Conditions.</a></p>
                 </div>
+
                 <div>
                     <button class="noPrint btn btn-primary" onclick="window.print();">Print Receipt</button>
                     <a href="/" class="noPrint btn btn-secondary">Back to Home</a>

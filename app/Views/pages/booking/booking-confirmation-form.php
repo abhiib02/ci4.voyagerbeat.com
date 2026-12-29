@@ -400,6 +400,10 @@
                                     8. Media Consent and Usage
                                     I grant irrevocable and unconditional consent to Voyagers Beat and its affiliates to use, edit, publish, and copyright my name, likeness, photograph, and voice (the "Applicant Information") in any media for advertising, promotional, or administrative purposes. This right is granted in perpetuity (or for a minimum of 10 years where prescribed by law) without further compensation or approval.
                                 </p>
+                                <h3>9. Group Booking Cancellation Policy</h3>
+                                <p>
+                                    For group bookings, if one or two members cancel after the booking is confirmed, the group will still be required to pay the full booking amount for all members originally enrolled at the time of booking. No deduction or refund will be provided for the cancelled members.
+                                </p>
                                 <p>
                                     ACKNOWLEDGMENT AND EXECUTION
                                     I CONFIRM THAT I AM 18 YEARS OF AGE OR OLDER. I have read and understood this Agreement in its entirety. I am aware that by signing this document, I am waiving substantial legal rights, including the right to sue Voyagers Beat and the Releasees.

@@ -90,6 +90,12 @@
             <h2>7. Cancellation &amp; Refund Policy</h2>
             <p>We understand that travel plans may change. However, group trip bookings require advance arrangements, including hotel reservations, transportation bookings, and coordination with local service providers.</p>
 
+            <h3>Group Booking Cancellation Policy</h3>
+            <p>
+                For group bookings, if one or two members cancel after the booking is confirmed, the group will still be required to pay the full booking amount for all members originally enrolled at the time of booking. No deduction or refund will be provided for the cancelled members.
+            </p>
+
+
             <h3>Booking Amount Policy</h3>
             <ol>
                 <li>The advance booking amount paid to confirm a trip slot is non-refundable, as it is used towards advance reservations and other necessary trip arrangements.</li>
@@ -142,7 +148,6 @@
                 <p><strong>Brand:</strong> Voyagers Beat</p>
                 <p><strong>Website:</strong> <a aria-label="go to homepage" href="https://voyagersbeat.com" target="_blank" rel="noopener">https://voyagersbeat.com</a></p>
                 <p><strong>Email:</strong> <a href="mailto:info@voyagersbeat.com">info@voyagersbeat.com</a></p>
-                <p><strong>Phone/WhatsApp:</strong> <a href="tel:+919811571315">+91 9811571315</a></p>
             </address>
         </section>
     </main>
