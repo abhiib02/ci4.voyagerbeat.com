@@ -567,6 +567,19 @@ $isthour = $dt->format('G');
         </div>
     </div>
 </section>
+<!-- <section id="bottom-cta" class="pt-5">
+    <div class="container" style="background: linear-gradient(to top, #f2c94c, #f2994a);">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="fs-1">
+                    Explore the offBeat <br>
+                    with<br>
+                    Voyagers Beat<br>
+                </div>
+            </div>
+        </div>
+    </div>
+</section> -->
 <?php if ($PopupSwitch ?? false): ?>
     <?= view('pages/component/popupQueryForm') ?>
 <?php endif; ?>
