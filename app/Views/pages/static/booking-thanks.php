@@ -244,8 +244,8 @@
                     <small>
                         * Please check your email this receipt has been sent to your email address as well.
                     </small>
-                    <hr>
                     <a href="/term-conditions">Terms & Conditions.</a>
+                    <hr>
                 </div>
 
                 <div>
