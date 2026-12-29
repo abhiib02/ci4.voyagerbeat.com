@@ -567,19 +567,36 @@ $isthour = $dt->format('G');
         </div>
     </div>
 </section>
-<!-- <section id="bottom-cta" class="pt-5">
-    <div class="container" style="background: linear-gradient(to top, #f2c94c, #f2994a);">
+<section id="bottom-cta" class="py-5">
+    <div class="container p-4" style="border-radius:50px;background: linear-gradient(256deg,rgba(245, 245, 245, 1) 37%, rgba(242, 201, 76, 1) 62%, rgba(242, 199, 76, 1) 84%, rgba(242, 153, 74, 1) 100%);">
         <div class="row">
-            <div class="col-lg-6">
-                <div class="fs-1">
-                    Explore the offBeat <br>
-                    with<br>
-                    Voyagers Beat<br>
+            <div class="col-lg-6 grid-center">
+                <div class="px-5">
+                    <div class="display-4 style-font">
+                        <p>
+                            Explore the <span class="text-light">OffBeat</span> <br>
+                            with <span class="text-light">Voyagers Beat</span>
+                        </p>
+                    </div>
+                    <p>
+                        From weekend getaways to unforgettable adventures,
+                        discover handpicked trips designed to make your next journey effortless.
+                    </p>
+                    <a href="#explore" class="btn btn-lg btn-success btn-theme">Explore</a>
+                    <a class="btn btn-lg btn-light btn-theme" data-bs-toggle="modal" aria-label="open searchbox" data-bs-target="#SearchBox">Search Packages</a>
                 </div>
+            </div>
+            <div class="col-lg-6 ">
+                <lord-icon
+                    src="/assets/anim/mascot_wave.json"
+                    trigger="loop"
+                    state="loop-run"
+                    style="width: 100%; height: 50vh;">
+                </lord-icon>
             </div>
         </div>
     </div>
-</section> -->
+</section>
 <?php if ($PopupSwitch ?? false): ?>
     <?= view('pages/component/popupQueryForm') ?>
 <?php endif; ?>
