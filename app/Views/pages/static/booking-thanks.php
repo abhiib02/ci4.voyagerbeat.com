@@ -245,7 +245,7 @@
                         * Please check your email this receipt has been sent to your email address as well.
                     </small>
                     <hr>
-                    <p>Booking this Trip you agreed to Our <a href="/term-conditions">Terms & Conditions.</a></p>
+                    <p>By booking this Trip, you agreed to our <a href="/term-conditions">Terms & Conditions.</a></p>
                 </div>
 
                 <div>
