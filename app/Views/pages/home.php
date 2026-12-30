@@ -7,8 +7,8 @@
  */
 ?>
 <?php
-$winterMonthArr = [11, 12, 1, 2, 3];
-$summerMonthArr = [4, 5, 6, 7, 8, 9, 10];
+$winterMonthArr = [11, 12, 1, 2];
+$summerMonthArr = [3, 4, 5, 6, 7, 8, 9, 10];
 $nightTimeArr = [17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3, 4, 5, 6];
 $dayTimeArr = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16];
 $dt = new DateTime('now', new DateTimeZone('Asia/Kolkata'));
@@ -119,7 +119,7 @@ $isthour = $dt->format('G');
             const balls = [];
 
             while (balls.length < 300) {
-                let size = randomFloat(0.01, 0.9);
+                let size = randomFloat(0.01, 2);
 
                 // create a new instance of Ball class
                 // now replace static number with random number
