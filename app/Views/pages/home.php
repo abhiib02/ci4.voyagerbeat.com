@@ -179,7 +179,6 @@ $isthour = $dt->format('G');
             <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/blue-sky.jpg'); --mul:0;"></div>
             <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/clouds.webp');--mul:0.001;background-repeat:repeat;"></div>
 
-
             <?php if (in_array(date('m'), $winterMonthArr)): ?>
                 <?php if (in_array($isthour, $nightTimeArr)): ?>
                     <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/winter-spiti-night.jpg'); --mul:0;"></div>
