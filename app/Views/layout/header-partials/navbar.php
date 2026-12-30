@@ -512,6 +512,9 @@
           <a class="list-group-item list-group-item-action" href="/career" aria-label="Join Our Team">
             Join Our Team
           </a>
+          <a class="list-group-item list-group-item-action" href="/term-conditions" aria-label="Terms and Condition">
+            Terms & Condition
+          </a>
         </ul>
       </div>
     </div>
