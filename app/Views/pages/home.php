@@ -176,21 +176,21 @@ $isthour = $dt->format('G');
         </div>
         <div class="layers">
 
-            <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/blue-sky.webp'); --mul:0;"></div>
-            <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/clouds.webp');--mul:0.005;background-size:600px;background-repeat:repeat;"></div>
+            <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/blue-sky.jpg'); --mul:0;"></div>
+            <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/clouds.webp');--mul:0.001;background-repeat:repeat;"></div>
 
 
             <?php if (in_array(date('m'), $winterMonthArr)): ?>
                 <?php if (in_array($isthour, $nightTimeArr)): ?>
-                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/winter-spiti-night-layer.webp'); --mul:0;"></div>
+                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/winter-spiti-night.jpg'); --mul:0;"></div>
                 <?php else: ?>
-                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/winter-spiti-layer.webp'); --mul:0;"></div>
+                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/winter-spiti-day.webp'); --mul:0;"></div>
                 <?php endif; ?>
             <?php else: ?>
                 <?php if (in_array($isthour, $nightTimeArr)): ?>
-                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/spiti-night-layer.webp'); --mul:0;"></div>
+                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/summer-spiti-night.jpg'); --mul:0;"></div>
                 <?php else: ?>
-                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/spiti-layer.webp'); --mul:0;"></div>
+                    <div class="layer custom-bg timing-opacity" style="--delay:0;--url:url('/assets/backgrounds/summer-spiti-day.webp'); --mul:0;"></div>
                 <?php endif; ?>
             <?php endif; ?>
             <!-- <div class="layer custom-bg timing-opacity" style="--delay:100;--url:url('/assets/backgrounds/santa.png');--mul:-0.01;filter:brightness(1.5);"></div> -->
