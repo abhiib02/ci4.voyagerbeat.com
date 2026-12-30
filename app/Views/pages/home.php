@@ -119,7 +119,7 @@ $isthour = $dt->format('G');
             const balls = [];
 
             while (balls.length < 300) {
-                let size = randomFloat(0.01, 2);
+                let size = randomFloat(0.01, 0.9);
 
                 // create a new instance of Ball class
                 // now replace static number with random number

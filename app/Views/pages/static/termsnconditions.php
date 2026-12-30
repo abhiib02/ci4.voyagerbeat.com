@@ -141,17 +141,25 @@
             <p>Voyagers Beat reserves the right to update these terms from time to time. The applicable terms will be communicated to customers at the time of booking.</p>
         </section>
 
-        <section>
-            <h2>11. Contact Us</h2>
-            <p>For booking-related queries, cancellation requests, payment assistance, or clarification regarding our travel policies, please contact us:</p>
-            <address>
-                <p><strong>Brand:</strong> Voyagers Beat</p>
-                <p><strong>Website:</strong> <a aria-label="go to homepage" href="https://voyagersbeat.com" target="_blank" rel="noopener">https://voyagersbeat.com</a></p>
-                <p><strong>Email:</strong> <a href="mailto:info@voyagersbeat.com">info@voyagersbeat.com</a></p>
-            </address>
-        </section>
-    </main>
 
+    </main>
+    <hr>
+    <h1 class="">
+        Terms & Condition While Filling Booking Confirmation Form
+    </h1>
+    <div>
+        <?= view('pages/component/shared-terms-condition') ?>
+    </div>
+    <hr>
+    <section>
+        <h2>11. Contact Us</h2>
+        <p>For booking-related queries, cancellation requests, payment assistance, or clarification regarding our travel policies, please contact us:</p>
+        <address>
+            <p><strong>Brand:</strong> Voyagers Beat</p>
+            <p><strong>Website:</strong> <a aria-label="go to homepage" href="https://voyagersbeat.com" target="_blank" rel="noopener">https://voyagersbeat.com</a></p>
+            <p><strong>Email:</strong> <a href="mailto:info@voyagersbeat.com">info@voyagersbeat.com</a></p>
+        </address>
+    </section>
     <footer>
         <p><em>Voyagers Beat – Live to Travel!</em></p>
         <p>Explore More. Experience More. Travel Together.</p>
