@@ -28,7 +28,13 @@
     I agree to follow all applicable rules, instructions, and safety protocols. I acknowledge that the ultimate responsibility for my personal safety remains solely with me at all times.
 </p>
 <p> 5. Adverse Weather & Emergency Situations
-    In case of extreme weather conditions, natural calamities, road closures, or other unforeseen circumstances beyond the company's control, any additional or alternate accommodation arrangements required will be at the customer's expense. Any rescue, evacuation, or emergency assistance required under such circumstances will also be chargeable to the customer. The company shall not be held liable for any additional expenses, losses, or delays arising from such unavoidable situations.</p>
+    In case of extreme weather conditions, natural calamities, road closures, or other unforeseen circumstances beyond the company's control, any additional or alternate accommodation arrangements required will be at the customer's expense. Any rescue, evacuation, or emergency assistance required under such circumstances will also be chargeable to the customer. The company shall not be held liable for any additional expenses, losses, or delays arising from such unavoidable situations.
+<ul>
+    <li>1. If the client needs to stay extra due to bad weather, the additional stay charges will be paid by the client.</li>
+    <li>2. If the trip gets extended due to weather or any other reason, the client will pay the extra per-day charges for the Tempo Traveller.</li>
+    <li>3. If the client cannot reach the destination due to bad weather and has to stay somewhere on the way, the client will pay 50% of the stay charges.</li>
+</ul>
+</p>
 <p>
     6. Duty to Withdraw
     I agree to immediately cease participation and notify the nearest official if:
